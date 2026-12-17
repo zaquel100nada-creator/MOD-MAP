@@ -143,7 +143,14 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebas
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, deleteUser } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, onSnapshot, writeBatch, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 // >>> COLE AQUI o firebaseConfig do SEU projeto (Console Firebase > Configurações do projeto > Seus apps > Web) <<<
-const firebaseConfig={apiKey:"AIzaSyAe83DQE-0cHjhU8W6SZnvYWPCmneIe_VE",authDomain:"neo-ef1a8.firebaseapp.com",projectId:"neo-ef1a8",storageBucket:"neo-ef1a8.firebasestorage.app",messagingSenderId:"364027367386",appId:"1:364027367386:web:d4d0c89d540cb274907ae3"};
+const firebaseConfig={
+  apiKey:"AIzaSyAe83EDQ-0cHjhU8W6SZnvYWPCmneIe_VE",
+  authDomain:"neo-ef1a8.firebaseapp.com",
+  projectId:"neo-ef1a8",
+  storageBucket:"neo-ef1a8.firebasestorage.app",
+  messagingSenderId:"364027367386",
+  appId:"1:364027367386:web:d4d0c89d540cb274907ae3"
+};
 if(firebaseConfig.apiKey.startsWith("COLE")){window.fbConfigured=false}else{
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const alias=n=>`${n}@divisionff.app`,err=c=>Object.assign(new Error(c),{code:c});
