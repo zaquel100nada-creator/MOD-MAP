@@ -1,1243 +1,174 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909"><title>MOD MAP INDIVIDUAL</title>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0907"><title>DIVISION FF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap">
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap");
-:root{--bg:#08070d;--panel:#12101b;--panel2:#1a1726;--gold:#b66cff;--muted:#aaa5b8;--line:#30263f;--white:#f7f4ff;--green:#63f5bd;--red:#ff6b91;--neon:#c56cff;--neon2:#8e45ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#29200e 0,transparent 28%),var(--bg);color:var(--white);font:15px/1.5 Arial,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:22px}.auth-card{width:min(430px,100%);background:#111;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 20px 80px #0009}
-.logo{font-weight:900;letter-spacing:3px;color:var(--gold);font-size:24px}.sub{color:var(--muted);margin:4px 0 24px}
-h1,h2,h3,p{margin-top:0}h2{font-size:22px;margin-bottom:5px}.field{margin:15px 0}.field label{display:block;color:#c9c9c9;font-size:13px;margin-bottom:7px}
-input,textarea,select{width:100%;background:#090909;color:white;border:1px solid #333;border-radius:10px;padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--gold)}textarea{resize:vertical;min-height:90px}
-.btn{border:0;border-radius:10px;background:var(--gold);color:#17120a;font-weight:800;padding:12px 16px}.btn:hover{filter:brightness(1.08)}.btn.full{width:100%}.btn.secondary{background:#242424;color:#eee;border:1px solid #383838}.btn.danger{background:#401d1d;color:#ffbaba;border:1px solid #6d3030}.btn.ghost{background:transparent;color:#ddd;border:1px solid #383838}
-.switch{color:var(--muted);text-align:center;margin:18px 0 0;font-size:14px}.link{color:var(--gold);cursor:pointer;font-weight:bold}.error{color:#ff8585;font-size:13px;min-height:18px;margin-top:8px}
-.app{min-height:100vh}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#0d0d0def;position:sticky;top:0;z-index:5}
-.brand{font-weight:900;letter-spacing:2px;color:var(--gold)}.user-mini{display:flex;align-items:center;gap:10px;color:#ddd;font-size:14px}
-.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#292929;border:1px solid #514326}
-.layout{display:grid;grid-template-columns:230px 1fr;max-width:1300px;margin:auto;min-height:calc(100vh - 72px)}
-.sidebar{padding:28px 16px;border-right:1px solid var(--line)}.navbtn{width:100%;padding:13px 14px;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;color:#aaa;margin:4px 0;font-weight:700}.navbtn.active,.navbtn:hover{background:#211b10;border-color:#4a3b1d;color:var(--gold)}
-.main{padding:38px clamp(18px,4vw,55px)}.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:2px}.heading{font-size:30px;margin:5px 0}.muted{color:var(--muted)}.panel,.card{background:linear-gradient(145deg,#151515,#101010);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
-.profile-head{display:flex;align-items:center;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:20px}.big-avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;background:#282828;border:2px solid var(--gold)}
-.upload{display:inline-block;color:var(--gold);font-size:13px;cursor:pointer;margin-top:5px}.upload input{display:none}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.actions,.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.actions .btn{min-width:140px}.notice{color:var(--muted);font-size:12px;margin-top:12px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.stat{background:#111;border:1px solid var(--line);border-radius:14px;padding:17px}.stat b{display:block;color:var(--gold);font-size:23px}.roomcode{font-size:30px;font-weight:900;letter-spacing:5px;color:var(--gold);margin:8px 0}.tag{display:inline-block;border:1px solid #514326;color:var(--gold);padding:4px 9px;border-radius:30px;font-size:11px;font-weight:bold}
-.playerlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}.player{display:flex;align-items:center;gap:10px;background:#0c0c0c;border:1px solid #292929;padding:10px;border-radius:10px}.player .avatar{flex-shrink:0}.player small{display:block;color:var(--muted)}
-.resultbox{background:#0b0b0b;border:1px solid #303030;border-radius:12px;padding:15px;margin:15px 0}.resultrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #242424}.resultrow:last-child{border:0}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:12px;border-bottom:1px solid #292929}th{color:var(--gold);font-size:12px}
-.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #333;border-radius:12px;margin-top:15px}
-.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modalbox{width:min(620px,100%);max-height:90vh;overflow:auto;background:#141414;border:1px solid #514326;border-radius:17px;padding:24px;box-shadow:0 20px 80px #000}
-.close{float:right;background:#252525;border:0;color:white;border-radius:8px;padding:6px 10px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line)}.navbtn{white-space:nowrap;width:auto;margin:0 3px}.main{padding:25px 16px}.grid2,.cards,.playerlist,.formgrid{grid-template-columns:1fr}.topbar{padding:0 16px}.heading{font-size:25px}.actions{flex-direction:column}.actions .btn{width:100%}.user-mini{gap:6px}.user-mini span{max-width:90px;overflow:hidden;text-overflow:ellipsis}}
-
-/* NEON EDITION — ajustes de identidade visual e responsividade */
-body{font-family:Inter,Arial,sans-serif;font-size:clamp(12px,1.05vw,14px);background:
- radial-gradient(ellipse at 12% 0%,#35165b55 0,transparent 34%),
- radial-gradient(ellipse at 90% 12%,#25105a55 0,transparent 30%),var(--bg)}
-.logo,.brand,.eyebrow{font-family:Orbitron,Inter,sans-serif}
-.logo{font-size:clamp(19px,2vw,23px);letter-spacing:2px;text-shadow:0 0 18px #a94cff77}
-.brand{letter-spacing:1.5px;text-shadow:0 0 14px #a94cff66}
-.btn{background:linear-gradient(135deg,#c879ff,#8d48ed);color:#fff;box-shadow:0 0 13px #9d4dff22;padding:10px 13px;font-size:12px;letter-spacing:.25px}
-.btn:hover{filter:brightness(1.12);box-shadow:0 0 18px #a94cff55}
-.btn.secondary,.btn.ghost{background:#1b1726;color:#eee;border:1px solid #48365f;box-shadow:none}
-.btn.danger{background:#381526;color:#ffb6c9;border:1px solid #77304f;box-shadow:none}
-.navbtn{font-size:12px;padding:10px 11px;letter-spacing:.2px}
-.navbtn.active,.navbtn:hover{background:#241535;border-color:#8f4bc7;color:#e2baff;box-shadow:inset 0 0 15px #8b3bd522}
-.topbar{height:62px;padding:0 clamp(12px,3vw,36px);background:#0b0912f2;border-bottom-color:#38294a}
-.layout{grid-template-columns:190px minmax(0,1fr);max-width:1180px;min-height:calc(100vh - 62px)}
-.sidebar{padding:22px 12px;border-right-color:#30263f}
-.main{padding:clamp(18px,3vw,32px) clamp(14px,3.2vw,38px);min-width:0}
-.heading{font-family:Orbitron,Inter,sans-serif;font-size:clamp(20px,2.2vw,27px);letter-spacing:.1px;margin:5px 0}
-h2{font-size:clamp(16px,1.5vw,19px)}
-h3{font-size:14px}
-.panel,.card{padding:clamp(13px,2vw,18px);border-color:#332743;border-radius:13px;background:linear-gradient(145deg,#171321,#100e17);margin-top:14px}
-.auth-card{padding:clamp(20px,4vw,28px);border-color:#39294c;background:linear-gradient(145deg,#171321,#100e17)}
-.field{margin:12px 0}
-.field label{font-size:11px;color:#c8bfd7;margin-bottom:5px}
-input,textarea,select{font-size:13px;padding:10px 11px;border-radius:8px;background:#0c0a12;border-color:#382d49;min-width:0}
-textarea{min-height:76px}
-.profile-head{gap:14px;padding-bottom:15px;margin-bottom:15px}
-.big-avatar{width:70px;height:70px}
-.avatar{width:32px;height:32px}
-.cards{gap:10px;margin-top:14px}
-.stat{padding:13px;border-color:#332743}
-.stat b{font-size:19px;color:#d8a5ff}
-.roomcode{font-family:Orbitron,Inter,sans-serif;font-size:clamp(21px,3vw,27px);letter-spacing:3px;color:#d8a5ff}
-.tag{border-color:#70459a;color:#d8a5ff;font-size:10px;padding:3px 8px}
-.resultbox{padding:12px;border-color:#342842}
-.resultrow{padding:7px 0;font-size:12px}
-.playerlist{gap:7px;margin:12px 0}
-.player{padding:8px;font-size:12px}
-.modalbox{width:min(560px,100%);padding:18px;border-color:#70459a;background:#14101d}
-.tablewrap th,.tablewrap td{padding:9px;font-size:12px}
-.notice,.muted{font-size:12px}
-.actions,.btnrow{gap:8px;margin-top:13px}
-.btn:focus-visible,.navbtn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #c56cff;outline-offset:2px}
-
-@media(max-width:760px){
- .layout{grid-template-columns:minmax(0,1fr)}
- .sidebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;align-items:start;align-self:start;gap:5px;padding:8px 9px;border-bottom:1px solid #30263f;min-height:0;height:auto}
- .navbtn{display:flex;align-items:center;justify-content:center;align-self:start;min-height:38px;height:auto;white-space:normal;width:100%;margin:0;padding:8px 3px;text-align:center;font-size:10px;line-height:1.2;border-radius:8px}
- .main{padding:14px 11px 22px}
- .topbar{height:54px;padding:0 11px}
- .brand{font-size:13px}
- .user-mini{font-size:11px;gap:6px}
- .user-mini .navbtn{font-size:10px;padding:7px 8px}
- .heading{font-size:19px}
- .eyebrow{font-size:9px;letter-spacing:1.2px}
- .panel,.card{padding:11px;margin-top:10px;border-radius:10px}
- .grid2,.cards,.playerlist,.formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .cards .btn{padding:9px 5px;font-size:11px}
- .field{margin:9px 0}
- input,textarea,select{padding:9px;font-size:12px}
- .btn{font-size:11px;padding:10px 11px;min-height:36px}
- .actions .btn{min-width:0;width:auto}
- .profile-head{align-items:center}
- .big-avatar{width:60px;height:60px}
- .roomcode{font-size:22px}
- .modalbox{padding:15px;max-height:88vh}
- .resultrow{font-size:11px}
- .player{gap:7px;padding:7px}
- .player .avatar{width:28px;height:28px}
-}
-@media(max-width:390px){
- .grid2,.formgrid{grid-template-columns:1fr}
- .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
- .user-mini span{max-width:70px}
- .main{padding-left:10px;padding-right:10px}
- .navbtn{font-size:9px}
- .profile-head{gap:10px}
- .big-avatar{width:54px;height:54px}
-}
-@media(min-width:761px) and (max-width:980px){
- .layout{grid-template-columns:165px minmax(0,1fr)}
- .sidebar{padding:18px 9px}
- .main{padding:24px 20px}
-}
-
-/* MOD NEO — cards e seleção de funções do MODO MAP */
-.map-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.role-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:15px}.role-choice{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 8px;background:#100d18;border:1px solid #3b2b50;border-radius:12px;color:#eee;transition:.18s}.role-choice:hover,.role-choice.selected{border-color:#c56cff;background:#241535;box-shadow:inset 0 0 18px #a34bff20}.role-choice b{font-family:Orbitron,Inter,sans-serif;color:#e2baff;font-size:12px}.role-choice small{font-size:10px;color:#aaa;text-align:center}.role-icon{width:34px;height:34px;color:#d8a5ff;display:grid;place-items:center}.role-icon svg{width:100%;height:100%}.role-grid-secondary{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:5px}
-#mapRolePanel{display:block!important;visibility:visible!important;opacity:1!important;}
-#mapRolePicker{display:grid!important;visibility:visible!important;opacity:1!important;min-height:92px;}
-#mapRolePicker.role-picker-locked{display:none!important}
-#mapRolePanel .change-role-btn{margin-top:10px}
-.role-choice{min-height:90px;}
-@media(max-width:760px){.role-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.role-choice{padding:11px 5px}.map-section-head{align-items:center}}
-@media(max-width:380px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.bank-box{position:relative;overflow:hidden}.bank-icon{width:48px;height:48px;color:#d7a5ff;margin-bottom:8px}.bank-icon svg{width:100%;height:100%}.bank-total{font-size:28px;font-weight:800;color:#e2baff;letter-spacing:.4px;margin:5px 0}
-/* Histórico compacto e menu de divisão individual */
-.hist-box{max-height:240px;overflow-y:auto;padding:10px 12px}
-.hist-item{padding:6px 0;border-bottom:1px solid #241d31}
-.hist-item:last-child{border-bottom:0;padding-bottom:0}
-.hist-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
-.hist-meta{font-size:11px;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.indiv-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
-.indiv-card{background:#100d18;border:1px solid #352748;border-radius:11px;padding:11px 12px;transition:.16s}
-.indiv-card:hover{border-color:#b66cff;background:#171224}
-.indiv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.indiv-user{display:flex;align-items:center;gap:9px;min-width:0}
-.indiv-user b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.indiv-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.indiv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#0a0810;border:1px solid #261d34;border-radius:8px;padding:7px}
-.indiv-stat{display:flex;flex-direction:column;gap:1px}
-.indiv-stat small{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
-.indiv-stat b{font-size:11px}
-@media(max-width:520px){.indiv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Ranking compacto */
-.rank-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.rank-toolbar .btn{padding:8px 12px}.rank-toolbar .active-rank{border-color:#c56cff;color:#e2baff;background:#28183a}
-#rankTablePanel{padding:9px!important;margin-top:9px!important}
-#rankTablePanel .tablewrap{border-radius:7px;overflow-x:auto}
-#rankTablePanel table{min-width:0;width:100%;font-size:10px;white-space:nowrap}
-#rankTablePanel th,#rankTablePanel td{padding:6px 5px!important;font-size:10px!important;line-height:1.25}
-#rankTablePanel th{font-size:8px!important;letter-spacing:.25px}
-#rankTablePanel td b{font-size:10px}
-.rank-toolbar{gap:5px;margin:9px 0!important}
-.rank-toolbar .btn{padding:6px 9px!important;font-size:10px!important;min-height:30px}
-#myRooms .card{padding:10px!important;margin-top:8px!important;border-radius:9px!important}
-#myRooms .roomcode{font-size:20px!important;margin:4px 0!important}
-#myRooms .eyebrow{font-size:8px!important}
-#myRooms .muted{font-size:10px!important}
-@media(max-width:760px){
- #rankTablePanel{padding:7px!important}
- #rankTablePanel th,#rankTablePanel td{padding:5px 4px!important;font-size:9px!important}
- #rankTablePanel th{font-size:7px!important}
-}
-@media(max-width:480px){.rank-toolbar .btn{flex:1}}
-
-.admin-login-panel{margin:12px 0 16px!important;border-color:#8b5bb5!important}
-.admin-login-panel .field{max-width:420px}
-
-/* MOD NEO — card vertical */
-#mapPlayerCards.map-player-grid{
- display:grid!important;
- grid-template-columns:minmax(0,210px)!important;
- justify-content:center!important;
- justify-items:center!important;
- align-items:start!important;
- width:100%!important;
- gap:12px!important;
- margin-left:auto!important;
- margin-right:auto!important;
-}
-#mapPlayerCards .neo-card{
- position:relative!important;
- isolation:isolate!important;
- width:210px!important;
- max-width:210px!important;
- min-width:0!important;
- aspect-ratio:.68!important;
- height:auto!important;
- margin:0 auto!important;
- padding:0!important;
- border:0!important;
- border-radius:0!important;
- overflow:hidden!important;
- background:#08060e!important;
- filter:drop-shadow(0 10px 18px rgba(0,0,0,.65))!important;
- clip-path:polygon(
-  0 4%,9% 6%,15% 1%,27% 3%,36% 0%,50% 1%,
-  64% 0%,73% 3%,85% 1%,91% 6%,100% 4%,
-  97% 19%,100% 30%,97% 48%,100% 67%,96% 86%,
-  100% 94%,88% 100%,72% 97%,50% 100%,28% 97%,
-  12% 100%,0 94%,4% 86%,0 67%,3% 48%,0 30%,3% 19%
- )!important;
-}
-#mapPlayerCards .neo-card-bg{
- position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:
-  radial-gradient(ellipse at 50% 35%,rgba(132,34,255,.3),transparent 48%),
-  repeating-linear-gradient(132deg,transparent 0 20px,rgba(125,34,255,.08) 21px 24px,transparent 25px 46px),
-  linear-gradient(180deg,#07050c 0%,#160923 48%,#07050d 100%);
-}
-#mapPlayerCards .neo-card:before{
- content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
- border:2px solid transparent;
- background:linear-gradient(135deg,#f2d8ff,#a34bff 18%,#411079 43%,#c16bff 66%,#54209b 82%,#f0d5ff) border-box;
- clip-path:polygon(
-  0 4%,9% 6%,15% 1%,27% 3%,36% 0%,50% 1%,
-  64% 0%,73% 3%,85% 1%,91% 6%,100% 4%,
-  97% 19%,100% 30%,97% 48%,100% 67%,96% 86%,
-  100% 94%,88% 100%,72% 97%,50% 100%,28% 97%,
-  12% 100%,0 94%,4% 86%,0 67%,3% 48%,0 30%,3% 19%
- );
-}
-#mapPlayerCards .neo-card-content{
- position:relative;z-index:1;box-sizing:border-box;width:100%;height:100%;
- padding:4% 4.5% 3%!important;display:flex;flex-direction:column;gap:1.1%!important;
- min-height:0!important;overflow:visible!important;
-}
-#mapPlayerCards .neo-score-panel{
- flex:0 0 16%!important;min-height:54px!important;position:relative;display:flex;flex-direction:column;
- align-items:center;justify-content:center;overflow:visible!important;gap:3px!important;padding:2px 0!important;
- background:linear-gradient(180deg,#100b19,#050408 78%);
- border:2px solid #8c39e6;
- clip-path:polygon(5% 0,95% 0,91% 16%,100% 50%,91% 84%,95% 100%,5% 100%,9% 84%,0 50%,9% 16%);
- box-shadow:0 0 16px #8e30ff66,inset 0 0 20px #7b24d533;
-}
-#mapPlayerCards .neo-score-panel:before{
- content:"";position:absolute;inset:3px!important;border:1px solid #d5a2ff77;
- clip-path:inherit;pointer-events:none;
-}
-#mapPlayerCards .neo-score-label{
- display:block!important;visibility:visible!important;opacity:1!important;
- color:#f4eaff!important;font:italic 800 8px Orbitron,sans-serif;
- letter-spacing:1.1px!important;line-height:1.2!important;white-space:nowrap!important;
- text-shadow:0 0 9px #b35aff;
-}
-#mapPlayerCards .neo-score-value{
- display:block!important;visibility:visible!important;opacity:1!important;
- color:#fff!important;font:900 30px/1.05 Orbitron,sans-serif;
- letter-spacing:-1.5px!important;text-shadow:0 0 13px #a94dff,0 3px 0 #4b1a75;
-}
-#mapPlayerCards .neo-player-portrait{
- flex:1 1 0!important;min-height:100px!important;position:relative;overflow:hidden;
- display:flex;align-items:center;justify-content:center;
- background:
-  radial-gradient(ellipse at 50% 42%,rgba(119,27,226,.25),transparent 57%),
-  linear-gradient(135deg,#0a0710,#171022 55%,#09060d);
- border-left:2px solid #9b45ec!important;border-right:2px solid #9b45ec!important;
- box-shadow:inset 0 0 25px #8d32dc33;
-}
-#mapPlayerCards .neo-player-portrait:before{
- content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
- background:linear-gradient(90deg,rgba(117,35,209,.16),transparent 22%,transparent 78%,rgba(117,35,209,.16)),
- linear-gradient(0deg,rgba(7,4,12,.95),transparent 30%,transparent 84%,rgba(7,4,12,.2));
-}
-#mapPlayerCards .neo-player-avatar{
- position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%!important;
- filter:saturate(1.08) contrast(1.06);
-}
-#mapPlayerCards .neo-avatar-empty{
- width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
- color:#c78aff;font:900 35px Orbitron,sans-serif;text-shadow:0 0 16px #a13bff;
- background:radial-gradient(circle,#442067,#0c0812 65%);
-}
-#mapPlayerCards .neo-avatar-empty small{font-size:9px;letter-spacing:4px}
-#mapPlayerCards .neo-player-identity{
- position:absolute;z-index:3;left:8%;right:8%;bottom:0!important;
- display:flex;flex-direction:column;align-items:center;text-align:center;
- padding:18px 8px 7px!important;background:linear-gradient(0deg,#09060eee,transparent);
-}
-#mapPlayerCards .neo-player-identity b{
- max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
- color:#fff;font:800 11px Orbitron,sans-serif;
- text-shadow:0 0 9px #a744ff;
-}
-#mapPlayerCards .neo-player-identity small{font-size:8px!important;color:#c7a5e7}
-#mapPlayerCards .neo-role-panel{
- flex:0 0 11%!important;min-height:42px!important;padding:4px 8px!important;gap:3px!important;
- overflow:visible!important;display:flex;flex-direction:column;align-items:center;justify-content:center;
- background:linear-gradient(100deg,#09060f,#21102f 50%,#09060f);
- border-top:2px solid #a448ff;border-bottom:2px solid #a448ff;
- clip-path:polygon(0 0,8% 0,13% 13%,87% 13%,92% 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
-}
-#mapPlayerCards .neo-role-panel small{display:block!important;line-height:1.1!important;color:#eee;font:italic 800 7px Orbitron,sans-serif;letter-spacing:1.1px!important}
-#mapPlayerCards .neo-role-panel strong{
- display:block!important;max-width:100%!important;overflow:visible!important;text-overflow:clip!important;
- white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;line-height:1.15!important;
- color:#bd66ff;font:italic 900 12px Orbitron,sans-serif;letter-spacing:0!important;text-shadow:0 0 12px #a12aff;
-}
-#mapPlayerCards .neo-stat-grid{
- flex:0 0 17%!important;min-height:58px!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
- background:rgba(5,3,9,.95);border:1px solid #9b48e7!important;
- box-shadow:0 0 13px #872de344,inset 0 0 15px #7d29c322;
-}
-#mapPlayerCards .neo-stat{
- min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
- gap:3px;padding:3px 1px;text-align:center;border-right:1px solid #7e31c5;
- visibility:visible!important;opacity:1!important;
-}
-#mapPlayerCards .neo-stat:last-child{border-right:0}
-#mapPlayerCards .neo-stat-icon{
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:16px!important;height:16px!important;color:#c77aff!important;filter:drop-shadow(0 0 5px #a438ff)!important;
-}
-#mapPlayerCards .neo-stat-icon svg{
- display:block!important;width:100%!important;height:100%!important;
- fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
- stroke-linecap:round!important;stroke-linejoin:round!important;
-}
-#mapPlayerCards .neo-stat small{
- max-width:100%;font:800 5px Orbitron,sans-serif;color:#f5effa;letter-spacing:0!important;white-space:nowrap;
- visibility:visible!important;opacity:1!important;
-}
-#mapPlayerCards .neo-stat b{
- max-width:100%;font:900 8px Orbitron,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:clip;
- visibility:visible!important;opacity:1!important;
-}
-#mapPlayerCards .neo-card-footer{
- flex:0 0 3%;display:flex;justify-content:space-between;align-items:center;
- color:#b98bdd;font:700 4px Orbitron,sans-serif;letter-spacing:1px;opacity:.85;visibility:visible!important;
-}
-@media(max-width:680px){
- #mapPlayerCards.map-player-grid{grid-template-columns:minmax(0,210px)!important;justify-content:center!important}
- #mapPlayerCards .neo-card{width:210px!important;max-width:210px!important;aspect-ratio:.68!important}
- #mapPlayerCards .neo-card-content{padding:4% 4.5% 3%!important;gap:1.1%!important}
- #mapPlayerCards .neo-score-panel{min-height:49px!important}
- #mapPlayerCards .neo-score-label{font-size:9px!important}
- #mapPlayerCards .neo-score-value{font-size:29px!important}
- #mapPlayerCards .neo-role-panel{min-height:39px!important}
- #mapPlayerCards .neo-role-panel strong{font-size:11px!important}
- #mapPlayerCards .neo-stat-grid{min-height:53px!important}
- #mapPlayerCards .neo-stat small{font-size:5px!important}
- #mapPlayerCards .neo-stat b{font-size:8px!important}
-}
-@media(prefers-reduced-motion:reduce){#mapPlayerCards .neo-card{animation:none!important}}
-</style>
-</head>
-<body>
-<section id="auth" class="auth-wrap"><div class="auth-card">
- <div class="logo">MOD NEO</div><p class="sub">SEU PAINEL DE CONTROLE</p>
- <div id="loginForm"><h2>Entrar</h2><p class="muted">Entre na sua conta para continuar.</p>
-  <div class="field"><label>Usuário</label><input id="loginUser" autocomplete="username" placeholder="Seu usuário"></div>
-  <div class="field"><label>Senha</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
-  <button class="btn full" type="button" onclick="login()">FAZER LOGIN</button><div id="loginError" class="error"></div>
-  <p class="switch">Não tem uma conta? <span class="link" onclick="showRegister()">Criar conta</span></p></div>
- <div id="registerForm" class="hidden"><h2>Criar conta</h2><p class="muted">Cadastre-se para configurar seu perfil.</p>
-  <div class="field"><label>Nome de usuário</label><input id="regUser" autocomplete="username" placeholder="Escolha um usuário"></div>
-  <div class="field"><label>Senha</label><input id="regPass" type="password" autocomplete="new-password" placeholder="Crie uma senha"></div>
-  <div class="field"><label>Confirmar senha</label><input id="regConfirm" type="password" autocomplete="new-password" placeholder="Digite novamente"></div>
-  <button class="btn full" type="button" onclick="register()">CRIAR CONTA</button><div id="regError" class="error"></div>
-  <p class="switch">Já tem uma conta? <span class="link" onclick="showLogin()">Fazer login</span></p></div>
-</div></section>
-<section id="app" class="app hidden">
- <header class="topbar"><div class="brand">MOD MAP INDIVIDUAL</div><div class="user-mini"><img id="miniAvatar" class="avatar" alt=""><span id="miniName">Usuário</span><button class="navbtn" type="button" style="width:auto;margin:0" onclick="logout()">SAIR</button></div></header>
- <div class="layout"><aside class="sidebar">
-  
-  <button class="navbtn" type="button" data-page="map" onclick="go('map',this)">⌖ &nbsp; MODO MAP</button>
-  <button class="navbtn" type="button" data-page="ranking" onclick="go('ranking',this)">♛ &nbsp; RANKING</button>
-  <button class="navbtn active" type="button" data-page="config" onclick="go('config',this)">⚙ &nbsp; CONFIG</button>
- </aside><main class="main">
-  <section id="configPage"><div class="eyebrow">PERSONALIZAÇÃO</div><h1 class="heading">Configurações do perfil</h1><p class="muted">Essas informações serão utilizadas em todos os modos do sistema.</p>
-   <div class="panel"><div class="profile-head"><img id="profilePreview" class="big-avatar" alt="Foto de perfil"><div><h3 style="margin-bottom:2px">Sua imagem</h3><p class="muted" style="margin-bottom:0;font-size:13px">Escolha uma foto para representar seu perfil.</p><label class="upload">ALTERAR IMAGEM<input id="avatarFile" type="file" accept="image/*" onchange="previewImage(event)"></label></div></div>
-    <div class="grid2"><div class="field"><label>Nome de exibição</label><input id="displayName" maxlength="24" placeholder="Como você quer ser chamado?"></div><div class="field"><label>Nome de usuário</label><input id="username" disabled></div></div>
-    <div class="field"><label>Biografia</label><textarea id="bio" maxlength="180" placeholder="Conte um pouco sobre você..."></textarea><div class="notice"><span id="bioCount">0</span>/180 caracteres</div></div>
-    <div class="actions"><button class="btn" type="button" onclick="saveProfile()">SALVAR ALTERAÇÕES</button><button class="btn secondary" type="button" onclick="resetProfile()">RESTAURAR</button></div><p id="saveMessage" class="notice" role="status"></p>
-   </div>
-  </section>
-  <section id="apPage" class="hidden"><div class="eyebrow">SALAS E PARTIDAS</div><h1 class="heading">MODO AP</h1><p class="muted">Crie uma sala ou entre usando um código de 6 caracteres.</p>
-   <div class="panel"><h2>Entrar em uma sala</h2><div class="grid2"><div class="field"><label>Código da sala</label><input id="joinCode" maxlength="6" placeholder="Ex.: A7K2Q9" style="text-transform:uppercase"></div><div class="field" style="display:flex;align-items:end"><button class="btn full" type="button" onclick="joinRoom()">ENTRAR NA SALA</button></div></div>
-    <div class="btnrow"><button class="btn" type="button" onclick="openCreate()">+ CRIAR SALA</button></div>
-   </div><div class="sectionhead" style="margin-top:28px"><h2>Minhas salas</h2></div><div id="myRooms"></div>
-  </section>
-  <section id="mapPage" class="hidden"><div class="eyebrow">PERFIS COMPETITIVOS</div><h1 class="heading">MOD MAP INDIVIDUAL</h1><p class="muted">Escolha sua função e acompanhe o desempenho de todos os jogadores.</p>
-   <div class="panel" id="mapRolePanel"><div class="map-section-head"><div><h2>Minha função</h2><p class="muted">A função escolhida ficará vinculada ao seu perfil.</p></div><span class="tag">PLAYER</span></div><div id="mapRolePicker" class="role-grid"></div><div id="mapRoleStatus" class="notice" aria-live="polite"></div></div>
-   <div class="sectionhead" style="margin-top:26px"><h2>Cards dos jogadores</h2><p class="muted">Os dados deste ambiente são independentes do MOD MAP original.</p></div><div id="mapPlayerCards" class="map-player-grid"></div></section>
-  <section id="rankingPage" class="hidden"><div class="eyebrow">CLASSIFICAÇÃO</div><h1 class="heading">RANKING</h1><p class="muted">Classificação exclusiva do MOD MAP INDIVIDUAL.</p><div class="rank-toolbar"><button class="btn ghost" type="button" id="adminEntryBtn" onclick="openAdminEntry()">ADMIN</button></div><section id="adminLoginPanel" class="panel admin-login-panel hidden">
-<div class="eyebrow">ACESSO RESTRITO</div>
-<h2>ENTRAR COMO ADMIN</h2>
-<p class="muted">O painel é liberado somente quando a conta autenticada corresponde ao UID administrativo autorizado no Firebase.</p>
-<p id="adminCodeError" class="error"></p><div class="btnrow"><button class="btn secondary" type="button" onclick="closeAdminLogin()">VOLTAR</button></div>
-</section><div id="rankTablePanel" class="panel"><div class="tablewrap"><table><thead id="rankHead"></thead><tbody id="rankRows"></tbody></table></div></div><section id="adminPanel" class="panel hidden"><div class="eyebrow">CONTROLE ADMINISTRATIVO</div><h2>ADMIN</h2><p class="muted">Os valores digitados são somados às estatísticas atuais do jogador.</p><div class="field"><label>Jogador</label><select id="adminPlayer" onchange="loadAdminPlayer()"></select></div><div id="adminFields"></div><div class="btnrow"><button class="btn" type="button" onclick="saveAdminStats()">SOMAR E SALVAR</button><button class="btn secondary" type="button" onclick="closeAdminPanel()">VOLTAR AO RANKING</button></div><p class="notice" id="adminMessage" role="status"></p></section>
- </main></div>
-</section>
-<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><button class="close" type="button" onclick="closeModal()">FECHAR</button><div id="modalContent" style="padding-top:22px"></div></div></div>
+:root{--bg:#0b0907;--line:#3a2a14;--o:#ff8a1f;--g:#ffc43d;--muted:#b3a48e;--green:#63f5bd;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,Arial,sans-serif;color:#fff6e8;min-height:100vh;background:radial-gradient(ellipse at 10% 0,#4a240055,transparent 38%),radial-gradient(ellipse at 95% 10%,#5a3a0044,transparent 32%),var(--bg);background-attachment:fixed}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}h1,h2,h3,p{margin-top:0}
+.f,.brand,.logo,.eyebrow,.heading,.ovr,.big{font-family:Orbitron,Inter,sans-serif}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.box{width:min(420px,100%);background:linear-gradient(145deg,#1c140a,#120d07);border:1px solid #5a3a12;border-radius:18px;padding:28px;box-shadow:0 20px 70px #000a,0 0 40px #ff8a1f18;animation:up .5s both}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px;color:var(--o);text-shadow:0 0 18px #ff8a1f88}.sub{color:var(--muted);font-size:12px;letter-spacing:2px;margin:4px 0 20px}
+.field{margin:12px 0}label{display:block;font-size:12px;color:#d8c8ae;margin-bottom:5px}
+input,textarea,select{width:100%;min-width:0;background:#0c0905;color:#fff;border:1px solid #4a3418;border-radius:9px;padding:11px 12px;outline:0}input:focus,textarea:focus,select:focus{border-color:var(--o);box-shadow:0 0 0 3px #ff8a1f22}textarea{resize:vertical;min-height:76px}
+.btn{border:0;border-radius:10px;background:linear-gradient(135deg,#ffb12e,#ff6a00);color:#1a0d00;font-weight:800;padding:11px 16px;font-size:13px;transition:.15s}.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.55}
+.btn.s{background:#21170b;color:#eee;border:1px solid #5a3f1a}.btn.full{width:100%}.link{color:var(--g);cursor:pointer;font-weight:700}.err{color:#ff8585;font-size:13px;min-height:18px;margin-top:8px}.sw{text-align:center;color:var(--muted);font-size:14px;margin:14px 0 0}
+.top{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,3vw,34px);background:#0d0a06f2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.brand{font-weight:900;letter-spacing:2px;color:var(--o)}.um{display:flex;align-items:center;gap:9px;font-size:13px}.av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#2a1b08;border:1px solid #7a5018;flex-shrink:0}
+.lay{display:grid;grid-template-columns:190px minmax(0,1fr);max-width:1180px;margin:auto;min-height:calc(100vh - 60px)}.side{padding:20px 12px;border-right:1px solid var(--line)}
+.nav{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;color:#b9a888;margin:4px 0;padding:11px 12px;font-weight:700;font-size:12px}.nav.on,.nav:hover{background:#2a1a08;border-color:#a8691b;color:var(--g)}
+.main{padding:clamp(16px,3vw,30px);min-width:0;animation:up .35s both}.eyebrow{color:var(--o);font-size:11px;letter-spacing:2px;font-weight:700}.heading{font-size:clamp(21px,2.4vw,28px);margin:4px 0}.muted{color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(145deg,#1b130a,#110c06);border:1px solid #432d12;border-radius:14px;padding:clamp(14px,2vw,20px);margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.stat{background:#0f0b06;border:1px solid #432d12;border-radius:12px;padding:12px}.stat small{color:var(--muted);font-size:10px;letter-spacing:.6px}.stat b{display:block;color:var(--g);font-size:19px}
+.tw{overflow:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #2c1f0f;font-size:13px;white-space:nowrap}th{color:var(--o);font-size:11px;letter-spacing:.5px}tr.row{cursor:pointer;transition:.15s}tr.row:hover{background:#25180a}
+.pl{display:flex;align-items:center;gap:9px}.tag{display:inline-block;border:1px solid #a8691b;color:var(--g);padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;margin-right:4px}.pos{font:800 14px Orbitron;color:var(--g)}
+.ph{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px}.bav{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#2a1b08;border:2px solid var(--o)}.up{color:var(--g);font-size:13px;font-weight:700;cursor:pointer}.up input{display:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{background:#21170b;color:#ddd;border:1px solid #5a3f1a;border-radius:20px;padding:8px 14px;font-weight:800;font-size:12px}.chip.on{background:linear-gradient(135deg,#ffb12e,#ff6a00);color:#1a0d00;border-color:transparent}
+.fc{--c1:#ffb12e;--c2:#a54a00;width:min(340px,100%);margin:16px auto;border-radius:22px;padding:22px;text-align:center;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2) 70%);box-shadow:0 0 40px color-mix(in srgb,var(--c1) 45%,transparent);position:relative;overflow:hidden;animation:up .5s both}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff3 50%,transparent 65%);pointer-events:none}
+.fc.PRATA{--c1:#dfe6ee;--c2:#5d6b7a}.fc.BRONZE{--c1:#d49a63;--c2:#6b3d17}.fc.LENDA{--c1:#ff4fd8;--c2:#4a0a8a}
+.fc .ovr{font-size:58px;font-weight:900;line-height:1;text-shadow:0 2px 12px #0006}.fc .tier{font:700 11px Orbitron;letter-spacing:3px;opacity:.9}.fc img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff8;margin:10px 0;background:#0004}
+.fc .nick{font:800 20px Orbitron;margin:2px 0}.fc .roles{margin:6px 0 12px}.fc .roles .tag{border-color:#fff9;color:#fff;background:#0003}
+.fs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#0003;border-radius:14px;padding:12px}.fs b{display:block;font:800 17px Orbitron}.fs small{font-size:9px;letter-spacing:1px;opacity:.85}
+.bar{height:7px;border-radius:5px;background:#2a1b08;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--g))}
+#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(420px,calc(100% - 24px));pointer-events:none}.toast{background:#21150a;border:1px solid #a8691b;border-left:4px solid var(--o);padding:11px 14px;border-radius:10px;font-size:13px;animation:up .25s both}.toast.e{border-left-color:var(--red)}.toast.ok{border-left-color:var(--green)}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #5a3f1a;border-radius:12px;margin-top:14px}.green{color:var(--green)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:760px){body{font-size:14px}.lay{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.nav{text-align:center;margin:0;padding:9px 3px;font-size:11px}.cards{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.um span{max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.main{padding:14px 11px 24px}}
+</style></head><body>
+<section id="auth" class="wrap"><div class="box"><div class="logo">DIVISION FF</div><p class="sub">ESTATÍSTICAS · MAPA ABERTO</p>
+<div id="setup" class="err hidden">Configure o firebaseConfig no final do arquivo.</div>
+<div id="lf"><h2>Entrar</h2><div class="field"><label>Usuário</label><input id="lu" autocomplete="username"></div><div class="field"><label>Senha</label><input id="lp" type="password" autocomplete="current-password"></div><button class="btn full" id="lb" type="button" onclick="login()">FAZER LOGIN</button><div id="le" class="err"></div><p class="sw">Não tem conta? <span class="link" onclick="sw(1)">Criar conta</span></p></div>
+<div id="rf" class="hidden"><h2>Criar conta</h2><div class="field"><label>Usuário (3-18: letras, números, _)</label><input id="ru" autocomplete="username"></div><div class="field"><label>Senha</label><input id="rp" type="password" autocomplete="new-password"></div><div class="field"><label>Confirmar senha</label><input id="rc" type="password" autocomplete="new-password"></div><button class="btn full" id="rb" type="button" onclick="register()">CRIAR CONTA</button><div id="re" class="err"></div><p class="sw">Já tem conta? <span class="link" onclick="sw(0)">Fazer login</span></p></div></div></section>
+<section id="app" class="hidden"><header class="top"><div class="brand">DIVISION FF</div><div class="um"><img id="mav" class="av" alt=""><span id="mnm"></span><button class="btn s" style="padding:7px 10px" onclick="logout()">SAIR</button></div></header>
+<div class="lay"><aside class="side"><button class="nav" data-p="ranking" onclick="go('ranking')">♛ RANKING</button><button class="nav" data-p="desempenho" onclick="go('desempenho')">▲ DESEMPENHO</button><button class="nav" data-p="config" onclick="go('config')">⚙ CONFIG</button></aside>
+<main class="main"><section id="p-ranking"><div class="eyebrow">CLASSIFICAÇÃO DO TIME</div><h1 class="heading">RANKING</h1><div id="team"></div><div class="panel"><div class="tw"><table><thead><tr><th>#</th><th>JOGADOR</th><th>FUNÇÃO</th><th>PART.</th><th>BOOYAH</th><th>KILLS</th><th>K/P</th><th>ASSIST.</th><th>DANO</th><th>OVR</th></tr></thead><tbody id="rows"></tbody></table></div></div><p class="muted" style="margin-top:10px">Toque em um jogador para ver o card dele.</p></section>
+<section id="p-desempenho" class="hidden"><div class="eyebrow">CARD DO JOGADOR</div><h1 class="heading">DESEMPENHO</h1><div id="card"></div></section>
+<section id="p-config" class="hidden"><div class="eyebrow">PERSONALIZAÇÃO</div><h1 class="heading">CONFIG</h1>
+<div class="panel"><div class="ph"><img id="pav" class="bav" alt=""><div><h3 style="margin:0">Sua imagem</h3><label class="up">ALTERAR FOTO<input id="file" type="file" accept="image/*" onchange="pickImg(event)"></label></div></div>
+<div class="g2"><div class="field"><label>Nome (nick)</label><input id="dn" maxlength="24"></div><div class="field"><label>Usuário</label><input id="un" disabled></div></div>
+<div class="field"><label>Biografia (<span id="bc">0</span>/180)</label><textarea id="bio" maxlength="180" oninput="bc.textContent=this.value.length"></textarea></div><button class="btn" id="sp" onclick="saveProfile()">SALVAR PERFIL</button></div>
+<div class="panel"><div class="eyebrow">ESPECIAL</div><h2>FUNÇÃO</h2><p class="muted">Escolha 1 função. Quem escolhe <b>CPT</b> pode escolher mais 1 função.</p><div class="chips" id="chips"></div><button class="btn" id="sr" onclick="saveRoles()">SALVAR FUNÇÃO</button></div>
+<div class="panel"><div class="eyebrow">ESPECIAL</div><h2>ADMIN</h2><div id="adm"></div></div></section></main></div></section>
+<div id="toasts" aria-live="polite"></div>
 <script>
-const ADMIN_UIDS=['2Aq4aFE9CBZGqLX9aG4BylFDe1v2','1JqYHzYcR3fRWN2erdIcrLMXHl83','5HHS0Yi1XzXWT7vaPz4bZaAAmcb2'];
-function isAdminUid(uid){return !!uid&&ADMIN_UIDS.includes(uid)}
-let rankingMode='ap';
-let rankingSize=2;
-let pendingAvatar='';
-const $=id=>document.getElementById(id);
-var _usersCache={},_roomsCache={},_apResultsCache={},_authUser=null,_myUsername='',_userUnsub=null,_roomUnsub=null,_resultUnsub=null,_userSnapshot={},_roomSnapshot={};
-function users(){return _usersCache}
-function rooms(){return _roomsCache}
-function me(){let n=_myUsername;return n&&_usersCache[n]?{username:n,..._usersCache[n]}:null}
-function safeImg(src){const s=String(src||'');return (s.startsWith('data:image/')||s.startsWith('https://'))?s:''}
-
-function saveUsers(v,forceSyncAll=false){
- const old=_userSnapshot||{};
- _usersCache=v;
- for(const [name,record] of Object.entries(v)){
-  if(!forceSyncAll && JSON.stringify(old[name])===JSON.stringify(record))continue;
-  if(!_authUser)return;
-  const isSelf=name===_myUsername, isAdmin=isAdminUid(_authUser.uid);
-  if(!isSelf&&!isAdmin)continue;
-  window.__neoFirebase?.saveUser(name,record,isSelf,isAdmin).catch(e=>console.error('Falha ao salvar usuário',e));
- }
- _userSnapshot=JSON.parse(JSON.stringify(v));
+const ROLES=['SUP','RUSH1','RUSH2','RUSH3','GRAN','CURA','CPT'],$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me=null,players=[],isAdmin=false,pending='',roles=[],viewId=null,busy=false,page='ranking';
+const num=v=>Number(v)||0,fmt=n=>num(n).toLocaleString('pt-BR');
+function safeImg(s){s=String(s||'');return /^(data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+|https:\/\/[^\s"'<>`\\]+)$/.test(s)?s:''}
+function defAv(n){const l=esc((String(n||'?').trim()[0]||'?').toUpperCase());return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#3a2208"/><text x="32" y="42" font-size="30" font-family="Arial" font-weight="700" fill="#ffc43d" text-anchor="middle">${l}</text></svg>`)}
+const av=p=>esc(safeImg(p.avatar)||defAv(p.display_name||p.username));
+function toast(m,t=''){const e=document.createElement('div');e.className='toast '+t;e.textContent=m;$('toasts').appendChild(e);setTimeout(()=>e.remove(),3800)}
+function ovr(s){const m=num(s.matches);if(!m)return 40;const k=s.kills/m,w=s.booyahs/m,a=s.assists/m,d=s.damage/m;return Math.min(99,Math.round(40+Math.min(k/3,1)*22+Math.min(w/.3,1)*14+Math.min(d/1200,1)*12+Math.min(a/1.5,1)*5+Math.min(m/150,1)*6))}
+const tier=o=>o>=90?'LENDA':o>=80?'OURO':o>=65?'PRATA':'BRONZE';
+const tags=p=>(p.roles||[]).map(r=>`<span class="tag">${esc(r)}</span>`).join('')||'<span class="muted">sem função</span>';
+function sw(r){$('lf').classList.toggle('hidden',!!r);$('rf').classList.toggle('hidden',!r);$('le').textContent=$('re').textContent=''}
+const MSG={'auth/invalid-credential':'Usuário ou senha incorretos.','auth/wrong-password':'Usuário ou senha incorretos.','auth/user-not-found':'Usuário ou senha incorretos.','auth/invalid-email':'Usuário ou senha incorretos.','auth/too-many-requests':'Muitas tentativas. Aguarde um pouco.','auth/network-request-failed':'Sem conexão com a internet.','auth/email-already-in-use':'Esse usuário já existe.','nickname/taken':'Esse usuário já existe.','auth/weak-password':'A senha é muito fraca.'};
+function authErr(e){return MSG[e&&e.code]||'Não foi possível concluir. Tente novamente.'}
+async function wrap(btn,fn){if(busy)return;busy=true;const el=$(btn);if(el)el.disabled=true;try{await fn()}finally{busy=false;if(el)el.disabled=false}}
+async function register(){const n=$('ru').value.trim().toLowerCase(),p=$('rp').value;$('re').textContent='';
+ if(!/^[a-z0-9_]{3,18}$/.test(n))return $('re').textContent='Use de 3 a 18 caracteres: letras, números ou _.';
+ if(p.length<6)return $('re').textContent='A senha precisa ter pelo menos 6 caracteres.';
+ if(p!==$('rc').value)return $('re').textContent='As senhas não são iguais.';
+ await wrap('rb',async()=>{try{if(!window.fb)throw{code:'auth/network-request-failed'};await fb.register(n,p);$('rp').value=$('rc').value=''}catch(e){console.error(e);$('re').textContent=authErr(e)}})}
+async function login(){const n=$('lu').value.trim().toLowerCase(),p=$('lp').value;$('le').textContent='';
+ if(!n||!p)return $('le').textContent='Informe usuário e senha.';
+ await wrap('lb',async()=>{try{if(!window.fb)throw{code:'auth/network-request-failed'};await fb.login(n,p);$('lp').value=''}catch(e){console.error(e);$('le').textContent=authErr(e)}})}
+async function logout(){await fb.logout()}
+async function loadAll(){
+ let data;try{data=await fb.loadAll()}catch(e){console.error(e);return toast('Não foi possível carregar os dados.','e')}
+ players=data.map(p=>{const s=p.s||{};p.s={matches:num(s.matches),booyahs:num(s.booyahs),kills:num(s.kills),assists:num(s.assists),damage:num(s.damage)};p.ovr=ovr(p.s);return p});
+ players.sort((a,b)=>b.ovr-a.ovr||b.s.kills-a.s.kills||a.username.localeCompare(b.username));
+ me=players.find(p=>p.id===(me&&me.id))||me;render();
 }
-
-function saveRooms(v,forceSyncAll=false){
- const old=_roomSnapshot||{};
- _roomsCache=v;
- for(const [id,record] of Object.entries(v)){
-  if(!forceSyncAll && JSON.stringify(old[id])===JSON.stringify(record))continue;
-  window.__neoFirebase?.saveRoom(id,record).catch(e=>{console.error('Falha ao salvar sala',e);alert('Não foi possível sincronizar a sala. Confira as permissões do Firestore.');});
- }
- _roomSnapshot=JSON.parse(JSON.stringify(v));
+let entering=false,unsub=null;
+async function enter(user){
+ if(entering)return;entering=true;me={id:user.id};
+ isAdmin=await fb.isAdmin(user.id);
+ await loadAll();me=players.find(p=>p.id===user.id)||me;
+ if(!me.username){toast('Perfil não encontrado. Crie a conta novamente.','e');entering=false;return fb.logout()}
+ $('auth').classList.add('hidden');$('app').classList.remove('hidden');
+ $('dn').value=me.display_name||'';$('un').value=me.username||'';$('bio').value=me.bio||'';bc.textContent=$('bio').value.length;pending='';roles=[...(me.roles||[])];render();go('ranking');
+ unsub=fb.listen(loadAll);
 }
-
-function showRegister(){$('loginForm').classList.add('hidden');$('registerForm').classList.remove('hidden');$('loginError').textContent=''}
-function showLogin(){$('registerForm').classList.add('hidden');$('loginForm').classList.remove('hidden');$('regError').textContent=''}
-
-async function register(){
- let n=$('regUser').value.trim().toLowerCase(),p=$('regPass').value,c=$('regConfirm').value;
- $('regError').textContent='';
- if(!/^[a-z0-9_]{3,18}$/.test(n))return $('regError').textContent='Use de 3 a 18 caracteres: letras, números ou _.';
- if(p.length<6)return $('regError').textContent='A senha precisa ter pelo menos 6 caracteres.';
- if(p!==c)return $('regError').textContent='As senhas não são iguais.';
- try{
-  await window.__neoFirebase.ready;
-  await window.__neoFirebase.register(n,p);
-  $('regPass').value='';$('regConfirm').value='';
- }catch(e){
-  console.error(e);
-  $('regError').textContent=e.code==='auth/email-already-in-use'?'Esse usuário já existe.':e.code==='nickname/taken'?'Esse usuário já existe.':'Não foi possível criar a conta. Verifique a conexão e as configurações do Firebase.';
- }
+function onAuth(u){
+ if(u){if(!me?.username)setTimeout(()=>enter(u),0)}
+ else if(entering||!$('app').classList.contains('hidden')){entering=false;if(unsub)unsub();unsub=null;me=null;players=[];isAdmin=false;viewId=null;$('app').classList.add('hidden');$('auth').classList.remove('hidden');sw(0)}
 }
-
-async function login(){
- let n=$('loginUser').value.trim().toLowerCase(),p=$('loginPass').value;
- $('loginError').textContent='';
- try{
-  await window.__neoFirebase.ready;
-  await window.__neoFirebase.login(n,p);
-  $('loginPass').value='';
- }catch(e){
-  console.error(e);
-  $('loginError').textContent='Usuário ou senha incorretos.';
- }
-}
-
-function openApp(){
- let c=me();if(!c)return;
- closeModal();
- $('auth').classList.add('hidden');
- $('app').classList.remove('hidden');
- $('username').value=c.username;
- $('displayName').value=c.profile?.displayName||c.username;
- $('bio').value=c.profile?.bio||'';
- pendingAvatar=safeImg(c.profile?.avatar||'');
- renderAvatar();
- countBio();
- go('config',document.querySelector('[data-page="config"]'));
-}
-
-function renderAvatar(){
- let c=me(),src=safeImg(pendingAvatar||c?.profile?.avatar||'');
- $('profilePreview').src=src;
- $('miniAvatar').src=src;
- $('miniName').textContent=$('displayName').value||c?.profile?.displayName||c?.username||'Usuário';
-}
-
-async function previewImage(e){
- let f=e.target.files?.[0];if(!f)return;
- if(!f.type.startsWith('image/'))return alert('Selecione uma imagem.');
- if(f.size>8*1024*1024){e.target.value='';return alert('A imagem original deve ter no máximo 8 MB.')}
- try{
-  pendingAvatar=await compressAvatar(f);
-  renderAvatar();
-  $('saveMessage').textContent='Foto pronta. Toque em SALVAR ALTERAÇÕES para sincronizar.';
- }catch(err){
-  console.error(err);
-  alert('Não foi possível abrir essa imagem. Tente outra foto.');
- }
-}
-
-function compressAvatar(file){
- return new Promise((resolve,reject)=>{
-  let reader=new FileReader();
-  reader.onerror=reject;
-  reader.onload=()=>{
-   let img=new Image();
-   img.onerror=reject;
-   img.onload=()=>{
-    let max=256,scale=Math.min(1,max/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale)),canvas=document.createElement('canvas');
-    canvas.width=w;canvas.height=h;
-    let ctx=canvas.getContext('2d');
-    ctx.drawImage(img,0,0,w,h);
-    let data=canvas.toDataURL('image/jpeg',0.68);
-    if(data.length>180000){
-     let scale2=192/Math.max(w,h);
-     canvas.width=Math.max(1,Math.round(w*scale2));
-     canvas.height=Math.max(1,Math.round(h*scale2));
-     ctx=canvas.getContext('2d');
-     ctx.drawImage(img,0,0,canvas.width,canvas.height);
-     data=canvas.toDataURL('image/jpeg',0.55);
-    }
-    if(data.length>200000)return reject(new Error('avatar-too-large'));
-    resolve(data);
-   };
-   img.src=reader.result;
-  };
-  reader.readAsDataURL(file);
- });
-}
-
-async function saveProfile(){
- let c=me();if(!c)return;
- let name=$('displayName').value.trim();
- if(!name)return $('saveMessage').textContent='Digite um nome para seu perfil.';
- let avatar=safeImg(pendingAvatar);
- if(avatar.length>200000)return $('saveMessage').textContent='A foto ficou grande demais. Escolha outra imagem.';
- let u=users();
- u[c.username].profile={displayName:name,bio:$('bio').value.trim(),avatar};
- saveUsers(u);
- renderAvatar();
- $('saveMessage').textContent='Perfil enviado para sincronização. Aguarde a confirmação.';
-}
-
-function resetProfile(){
- let c=me();if(!c)return;
- $('displayName').value=c.profile?.displayName||c.username;
- $('bio').value=c.profile?.bio||'';
- pendingAvatar=safeImg(c.profile?.avatar||'');
- $('avatarFile').value='';
- renderAvatar();
- countBio();
- $('saveMessage').textContent='Alterações não salvas foram descartadas.';
-}
-
-function countBio(){$('bioCount').textContent=$('bio').value.length}
-$('displayName').addEventListener('input',()=>{$('miniName').textContent=$('displayName').value||'Usuário'});
-
-function go(page,btn){
- document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- ['config','map','ranking'].forEach(p=>$(p+'Page').classList.toggle('hidden',p!==page));
- if(page==='ranking'){closeAdminPanel();renderRanking();}
- if(page==='map')renderMap();
-}
-
-async function logout(){
- closeModal();
- closeAdminPanel();
- await window.__neoFirebase.logout();
- $('app').classList.add('hidden');
- $('auth').classList.remove('hidden');
- $('loginPass').value='';
- showLogin();
-}
-
-function money(c){return (Number(c||0)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' pts'}
-function formatDateTime(ts){
- if(!ts)return 'Data não registrada';
- const d=new Date(Number(ts));
- if(Number.isNaN(d.getTime()))return 'Data não registrada';
- return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'})+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-}
-function parseCents(v){let s=String(v).trim().replace(/\s/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');let n=Number(s);return Number.isFinite(n)&&n>=0?Math.round(n*100):NaN}
-function distributeCents(total,n,priority){let sign=Math.sign(total),abs=Math.abs(total),base=Math.floor(abs/n),rem=abs%n,a=Array(n).fill(base*sign);for(let i=0;i<rem;i++)a[(priority+i)%n]+=sign;return a}
-function code(){let chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
-function profileFor(username){let u=users()[username];return {username,name:u?.profile?.displayName||username,pic:safeImg(u?.profile?.avatar||'')}}
-
-function openCreate(){openModal(`<div class="eyebrow">NOVA OPERAÇÃO</div><h2>Criar sala (BANCA)</h2><p class="muted">Escolha a quantidade de participantes da sala.</p><div class="cards" style="grid-template-columns:repeat(3,1fr)"><button class="btn" type="button" onclick="createRoom(2)">X2<br><small>2 jogadores</small></button><button class="btn" type="button" onclick="createRoom(3)">X3<br><small>3 jogadores</small></button><button class="btn" type="button" onclick="createRoom(4)">X4<br><small>4 jogadores</small></button></div>`)}
-
-function createRoom(size,mode='banca'){
- let all=rooms(),id;
- do{id=code()}while(all[id]);
- let c=me();
- all[id]={code:id,size,mode,bankBalance:0,bankClosed:false,creator:c.username,players:[c.username],status:'waiting',history:[],current:null,lastAp:null,lastFee:null,lastHost:null,created:Date.now()};
- saveRooms(all);
- closeModal();
- openRoom(id);
-}
-
-function joinRoom(){
- let id=$('joinCode').value.trim().toUpperCase(),all=rooms(),r=all[id],c=me();
- if(!/^[A-HJ-NP-Z2-9]{6}$/.test(id))return alert('Digite um código válido de 6 caracteres.');
- if(!r)return alert('Sala não encontrada. Confira o código e tente novamente.');
- if(r.status==='closed')return alert('Esta sala foi encerrada.');
- if(r.players.includes(c.username))return openRoom(id);
- if(r.players.length>=r.size)return alert('A sala está lotada.');
- r.players.push(c.username);
- saveRooms(all);
- $('joinCode').value='';
- openRoom(id);
-}
-
-// O criador pode convidar contas já cadastradas diretamente pelo lobby, sem código.
-function openAddPlayer(id){
- let r=rooms()[id],c=me();
- if(!r||!c||r.creator!==c.username)return alert('Somente o criador pode adicionar jogadores.');
- if(r.status!=='waiting'||r.current)return alert('Só é possível adicionar jogadores enquanto a sala está aguardando.');
- if(r.players.length>=r.size)return alert('A sala está lotada.');
- const options=Object.entries(users())
-  .filter(([nick])=>!r.players.includes(nick))
-  .sort((a,b)=>String(a[1].profile?.displayName||a[0]).localeCompare(String(b[1].profile?.displayName||b[0])))
-  .map(([nick,v])=>`<option value="${esc(nick)}">${esc(v.profile?.displayName||nick)} (@${esc(nick)})</option>`).join('');
- if(!options)return alert('Não há outros jogadores cadastrados para adicionar.');
- openModal(`<div class="eyebrow">LOBBY DIRETO</div><h2>Adicionar jogador</h2><p class="muted">Selecione uma conta cadastrada. O jogador entrará na sala sem precisar digitar o código.</p><div class="field"><label>Jogador cadastrado</label><select id="roomAddPlayer">${options}</select></div><div class="btnrow"><button class="btn" type="button" onclick="addPlayerToRoom('${id}')">ADICIONAR À SALA</button><button class="btn secondary" type="button" onclick="openRoom('${id}')">CANCELAR</button></div>`);
-}
-
-function addPlayerToRoom(id){
- let all=rooms(),r=all[id],c=me(),nick=$('roomAddPlayer')?.value;
- if(!r||!c||r.creator!==c.username)return alert('Somente o criador pode adicionar jogadores.');
- if(r.status!=='waiting'||r.current)return alert('Só é possível adicionar jogadores enquanto a sala está aguardando.');
- if(r.players.length>=r.size)return alert('A sala está lotada.');
- if(!nick||!users()[nick])return alert('Selecione um jogador cadastrado.');
- if(r.players.includes(nick))return alert('Esse jogador já está na sala.');
- r.players.push(nick);
- saveRooms(all);
- openRoom(id);
-}
-
-function renderMyRooms(){
- let c=me(),all=rooms(),list=Object.values(all).filter(r=>r.players.includes(c.username)&&(r.status!=='closed'||(r.mode==='banca'&&!r.bankClosed)));
- $('myRooms').innerHTML=list.length?list.map(r=>`<div class="card" onclick="openRoom('${r.code}')"><div class="eyebrow">SALA ATIVA</div><div class="roomcode">${r.code}</div><div class="muted">X${r.size} · ${r.players.length}/${r.size} jogadores · BANCA</div><span class="tag">${r.bankClosed?'BANCA ENCERRADA':r.status==='closed'?'SALA ENCERRADA':r.players.length===r.size?'LOBBY COMPLETO':'AGUARDANDO'}</span></div>`).join(''):'<div class="empty">Nenhuma sala ativa.</div>';
-}
-
-function openRoom(id){
- let r=rooms()[id];if(!r)return;
- let c=me(),creator=r.creator===c.username,full=r.players.length===r.size;
- let roster=r.players.map(n=>{let p=profileFor(n);return `<div class="player">${p.pic?`<img class="avatar" src="${p.pic}" alt="">`:`<div class="avatar"></div>`}<div><b>${esc(p.name)}</b><small>${n===r.creator?'CRIADOR':'JOGADOR'}</small></div></div>`}).join('');
- let body=`<div class="eyebrow">LOBBY COMPARTILHADO</div><h2>Sala ${r.code} <span class="tag">X${r.size}</span> <span class="tag">BANCA</span></h2><p class="muted">${r.status==='closed'?'SALA ENCERRADA':full?'LOBBY COMPLETO':'AGUARDANDO JOGADORES'} · ${r.players.length}/${r.size}</p><div class="resultbox"><b>Código para convidar: <span class="gold">${r.code}</span></b><div class="btnrow"><button class="btn secondary" type="button" onclick="copyCode('${r.code}')">COPIAR CÓDIGO</button></div></div><div class="playerlist">${roster}</div>${creator&&r.status==='waiting'&&!r.current&&!full?`<div class="btnrow"><button class="btn" type="button" onclick="openAddPlayer('${id}')">+ ADICIONAR JOGADOR CADASTRADO</button></div>`:''}`;
- if(full&&r.status!=='closed'&&!r.current&&!r.history.length&&creator)body+=`<div class="btnrow"><button class="btn" type="button" onclick="configure('${id}')">CONFIGURAR PRIMEIRA PARTIDA</button></div>`;
- if(r.current)body+=`<div class="resultbox"><div class="eyebrow">AP VIRTUAL CONFIGURADO</div><div class="resultrow"><span>Valor AP</span><b>${money(r.current.ap)}</b></div><div class="resultrow"><span>Taxa</span><b>${money(r.current.fee)}</b></div><div class="resultrow"><span>HOST</span><b>${esc(r.current.host?profileFor(r.current.host).name:'Sem HOST nesta rodada')}</b></div>${creator&&r.status!=='closed'?`<div class="btnrow"><button class="btn" type="button" onclick="recordResult('${id}','WIN')">WIN</button><button class="btn danger" type="button" onclick="recordResult('${id}','NO WIN')">NO WIN</button></div>`:r.status==='closed'?'<p class="muted">Sala encerrada; resultado pendente não pode mais ser registrado.</p>':'<p class="muted">Aguardando o criador registrar o resultado.</p>'}</div>`;
- let bankPanel=true?`<div class="resultbox bank-box"><div class="bank-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 18h32v23H8zM6 18l18-12 18 12M18 25h12M24 22v12m-5-6h10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 18v-5h20v5" fill="none" stroke="currentColor" stroke-width="2.8"/></svg></div><div class="eyebrow">COFRINHO DA BANCA</div><div class="bank-total">${money(r.bankBalance||0)}</div><p class="muted">WIN adiciona saldo · NO WIN desconta, podendo ficar negativo</p>${r.bankClosed?'<span class="tag">BANCA ENCERRADA</span>':`<div class="muted">${r.status==='closed'?'Sala encerrada · banca ainda aberta':'Banca em andamento'}</div>`}</div>`:'';
- body+=bankPanel;
- const roomPlayers=[...new Set([...(r.players||[]),...(r.history||[]).flatMap(h=>h.players||[])])];
- let hist=(r.history||[]).map((h,i)=>{
-  const dt=formatDateTime(h.date);
-  const delta=h.bankDelta!==undefined?Number(h.bankDelta):Number(h.total||0);
-  const isNeg=h.result==='NO WIN'||delta<0;
-  const hostNote=h.host?` · HOST: <b>${esc(profileFor(h.host).name)}</b>`:'';
-  const settNote=h.bankSettlement?' · Divisão final da banca':'';
-  return `<div class="hist-item"><div class="hist-top"><span><b>#${i+1} · ${esc(h.result)}</b> <span class="muted" style="font-size:11px">· ${dt}</span></span><b class="${isNeg?'red':'green'}">${delta>=0?'+':''}${money(delta)}</b></div><div class="hist-meta"><span>AP: ${money(h.ap||0)}</span><span>· Taxa: ${money(h.fee||0)}</span>${hostNote}${settNote}</div></div>`;
- }).join('')||'<p class="muted" style="margin:0">Nenhuma partida registrada.</p>';
- body+=`<div class="btnrow" style="margin-top:14px"><button class="btn secondary full" type="button" onclick="openIndividualMenu('${id}')">DIVISÃO INDIVIDUAL DA SALA</button></div><h3>Histórico da sala (${(r.history||[]).length})</h3><div class="resultbox hist-box">${hist}</div>`;
- if(r.status!=='closed'&&creator){if(!r.current&&r.history.length)body+=`<div class="btnrow"><button class="btn" type="button" onclick="configure('${id}')">INICIAR NOVA RODADA</button></div>`;body+=`<div class="btnrow"><button class="btn danger" type="button" onclick="closeRoom('${id}')">ENCERRAR SALA</button></div>`}
- if(!r.bankClosed&&creator&&r.status==='closed')body+=`<div class="btnrow"><button class="btn danger" type="button" onclick="closeBank('${id}')">ENCERRAR BANCA E DIVIDIR SALDO</button></div>`;
- if(r.status==='closed')body+='<p class="gold">Sala encerrada. O histórico foi preservado.</p>';
- openModal(body);
-}
-
-function calcRoomPlayerBreakdown(r,name){
- let totalWinVal=0,totalNoWinVal=0,wasHost=false,hostCredit=0;
- const n=Math.max(1,Number(r.size||(r.players||[]).length||1));
- (r.history||[]).forEach(h=>{
-  if(h.host===name)wasHost=true;
-  const players=h.players||[];
-  const idx=players.indexOf(name);
-  const share=idx>=0?Number((h.shares||[])[idx]||0):0;
-  if(!h.bankSettlement&&share>0)hostCredit+=share;
-  if(h.result==='WIN'){
-   if(h.mode==='banca'){
-    totalWinVal+=Number(h.bankDelta||0)+share;
-   }else{
-    totalWinVal+=share;
-   }
-  }else if(h.result==='NO WIN'){
-   if(h.mode==='banca'){
-    totalNoWinVal+=Math.abs(Number(h.bankDelta||h.total||0));
-   }else{
-    totalNoWinVal+=Math.abs(share);
-   }
-  }
- });
- // Se a banca ainda estiver aberta usa r.bankBalance; se já foi encerrada usa o total da divisão final (BANCA)
- const settlement=(r.history||[]).find(h=>h.bankSettlement);
- const currentBank=settlement?Number(settlement.total||0):Number(r.bankBalance||0);
- const perPlayerBank=Math.trunc(currentBank/n);
- const net=perPlayerBank+hostCredit;
- const profit=net>0?net:0;
- const loss=net<0?Math.abs(net):0;
- return {profit,loss,net,totalWinVal,totalNoWinVal,isCreator:r.creator===name,wasHost};
-}
-
-function openIndividualMenu(id){
- let r=rooms()[id];if(!r)return;
- const allNames=[...new Set([...(r.players||[]),...(r.history||[]).flatMap(h=>h.players||[])])];
- const cards=allNames.map(name=>{
-  const p=profileFor(name);
-  const st=calcRoomPlayerBreakdown(r,name);
-  const roleBadges=[
-   st.isCreator?'<span class="tag">CRIADOR DA SALA</span>':'<span class="tag">JOGADOR</span>',
-   st.wasHost?'<span class="tag" style="border-color:#63f5bd;color:#63f5bd">HOST</span>':''
-  ].filter(Boolean).join('');
-  return `<div class="indiv-card">
-   <div class="indiv-head">
-    <div class="indiv-user">
-     ${p.pic?`<img class="avatar" src="${p.pic}" alt="">`:`<div class="avatar"></div>`}
-     <div style="min-width:0">
-      <b>${esc(p.name)}</b>
-      <div class="indiv-badges">${roleBadges}</div>
-     </div>
-    </div>
-    <div style="text-align:right">
-     <small class="muted" style="font-size:10px;display:block">SALDO INDIVIDUAL</small>
-     <b class="${st.net>=0?'green':'red'}" style="font-size:13px">${st.net>=0?'+':''}${money(st.net)}</b>
-    </div>
-   </div>
-   <div class="indiv-stats">
-    <div class="indiv-stat"><small>Lucro</small><b class="green">+${money(st.profit)}</b></div>
-    <div class="indiv-stat"><small>Prejuízo</small><b class="red">-${money(st.loss)}</b></div>
-    <div class="indiv-stat"><small>Total WIN</small><b class="green">${money(st.totalWinVal)}</b></div>
-    <div class="indiv-stat"><small>Total NO WIN</small><b class="red">-${money(st.totalNoWinVal)}</b></div>
-   </div>
-  </div>`;
- }).join('')||'<p class="muted">Nenhum jogador encontrado nesta sala.</p>';
-
- openModal(`<div class="eyebrow">DETALHAMENTO DA SALA ${esc(r.code)}</div><h2>Divisão individual</h2><p class="muted">Visão completa de cada participante, cargos e totais acumulados nas partidas.</p><div class="indiv-grid">${cards}</div><div class="btnrow"><button class="btn secondary full" type="button" onclick="openRoom('${id}')">VOLTAR PARA A SALA</button></div>`);
-}
-
-function configure(id){
- let r=rooms()[id],creator=r.creator===me().username,needsHost=!(r.history||[]).some(h=>h.result==='WIN');
- if(!creator||r.status==='closed'||r.current||r.players.length!==r.size)return alert('Somente o criador pode configurar uma sala completa.');
- let opts=r.players.map(n=>`<option value="${esc(n)}" ${r.lastHost===n?'selected':''}>${esc(profileFor(n).name)}</option>`).join('');
- openModal(`<div class="eyebrow">MATCH SETUP</div><h2>Configurar AP (BANCA)</h2><p class="muted">Os pontos são apenas demonstrativos, sem dinheiro ou pagamentos reais.</p><div class="formgrid"><div class="field"><label>Valor do AP (pontos)</label><input id="apValue" inputmode="decimal" placeholder="Ex.: 150,00" value="${r.lastAp!=null?(r.lastAp/100).toFixed(2).replace('.',','):''}"></div><div class="field"><label>Juros / Taxa (pontos)</label><input id="apFee" inputmode="decimal" placeholder="Ex.: 1,00" value="${r.lastFee!=null?(r.lastFee/100).toFixed(2).replace('.',','):''}"></div>${needsHost?`<div class="field" style="grid-column:1/-1"><label>HOST (descontado apenas na 1ª partida WIN)</label><select id="apHost">${opts}</select></div>`:'<div class="field" style="grid-column:1/-1"><label>HOST</label><input disabled value="HOST já descontado na 1ª partida WIN"></div>'}</div><div class="btnrow"><button class="btn" type="button" onclick="confirmSetup('${id}')">REVISAR CONFIGURAÇÃO</button></div>`);
-}
-
-function confirmSetup(id){
- let ap=parseCents($('apValue').value),fee=parseCents($('apFee').value),r=rooms()[id];
- if(!Number.isSafeInteger(ap)||!Number.isSafeInteger(fee))return alert('Informe valores válidos.');
- let needsHost=!(r.history||[]).some(h=>h.result==='WIN');
- let host=needsHost?$('apHost').value:null;
- openModal(`<div class="eyebrow">CONFIRMAÇÃO</div><h2>Revisar partida</h2><div class="resultbox"><div class="resultrow"><span>Modalidade</span><b>X${r.size} · BANCA</b></div><div class="resultrow"><span>Valor AP</span><b>${money(ap)}</b></div><div class="resultrow"><span>Juros / Taxa</span><b>${money(fee)}</b></div><div class="resultrow"><span>HOST</span><b>${host?esc(profileFor(host).name):'Não se aplica (1ª WIN já ocorreu)'}</b></div></div><div class="btnrow"><button class="btn" type="button" onclick="startMatch('${id}',${ap},${fee},'${esc(host||'')}')" >CONFIRMAR E INICIAR</button><button class="btn secondary" type="button" onclick="configure('${id}')">VOLTAR</button></div>`);
-}
-
-function startMatch(id,ap,fee,host){
- let all=rooms(),r=all[id],needsHost=!(r?.history||[]).some(h=>h.result==='WIN');
- if(!r||r.creator!==me().username||r.current||r.status==='closed'||r.players.length!==r.size||(needsHost&&!host)||(!needsHost&&host))return alert('Não foi possível iniciar esta rodada.');
- r.current={ap,fee,host:host||null};r.lastAp=ap;r.lastFee=fee;r.lastHost=host||null;
- saveRooms(all);openRoom(id);
-}
-
-function buildAllMatchesMap(){
- const matches=new Map();
- for(const [archiveId,h] of Object.entries(_apResultsCache||{})){
-  if(h&&Array.isArray(h.players))matches.set(archiveId,h);
- }
- for(const [roomId,r] of Object.entries(rooms()||{})){
-  const hist=Array.isArray(r?.history)?r.history:[];
-  for(let i=0;i<hist.length;i++){
-   const h=hist[i];
-   const key=`${roomId}_${i+1}`;
-   if(!matches.has(key)&&h&&Array.isArray(h.players))matches.set(key,h);
-  }
- }
- return matches;
-}
-
-function calcStatsFromMatches(username,matches){
- let out={matches:0,wins:0,losses:0,balance:0,profit:0,loss:0};
- for(const h of matches.values()){
-  const players=Array.isArray(h.players)?h.players:[];
-  const shares=Array.isArray(h.shares)?h.shares:[];
-  const i=players.indexOf(username);
-  if(i<0)continue;
-  const v=Number(shares[i]||0);
-  if(!h.bankSettlement){out.matches++;if(h.result==='WIN')out.wins++;else if(h.result==='NO WIN')out.losses++;}
-  out.balance+=v;
-  if(v>0)out.profit+=v;
-  if(v<0)out.loss+=Math.abs(v);
- }
- return out;
-}
-
-async function syncAllApResultsAndUsers(forceUsersSync=false){
- const matches=buildAllMatchesMap();
- const u=users();
- const toSync=[];
- for(const [username,record] of Object.entries(u)){
-  const computed=calcStatsFromMatches(username,matches);
-  const saved=record.stats||{};
-  const merged={
-   matches:computed.matches>0?computed.matches:Number(saved.matches)||0,
-   wins:computed.wins>0?computed.wins:Number(saved.wins)||0,
-   losses:computed.losses>0?computed.losses:Number(saved.losses)||0,
-   balance:computed.matches>0?computed.balance:Number(saved.balance)||0,
-   profit:computed.profit>0?computed.profit:Number(saved.profit)||0,
-   loss:computed.loss>0?computed.loss:Number(saved.loss)||0
-  };
-  if(JSON.stringify(saved)!==JSON.stringify(merged) || forceUsersSync){
-   record.stats=merged;
-   toSync.push([username,record]);
-  }
- }
- if(toSync.length && _authUser){
-  const isAdmin=isAdminUid(_authUser.uid);
-  for(const [username,record] of toSync){
-   const isSelf=username===_myUsername;
-   if(!isSelf&&!isAdmin)continue;
-   try{
-    await window.__neoFirebase?.saveUser(username,record,isSelf,isAdmin);
-   }catch(e){
-    console.warn('Falha ao sincronizar stats de',username,e);
-   }
-  }
-  _userSnapshot=JSON.parse(JSON.stringify(u));
- }
- if(window.__neoFirebase?.saveResult && _authUser){
-  for(const [roomId,r] of Object.entries(rooms()||{})){
-   const hist=Array.isArray(r?.history)?r.history:[];
-   for(let i=0;i<hist.length;i++){
-    const key=`${roomId}_${i+1}`;
-    if(!_apResultsCache[key]){
-     const h=hist[i];
-     const match={
-      roomId,round:i+1,result:h.result,total:h.total,ap:h.ap,fee:h.fee,
-      host:h.host||null,players:[...(h.players||[])],shares:[...(h.shares||[])],date:h.date||Date.now(),...(h.mode?{mode:h.mode}:{}),...(h.bankDelta!==undefined?{bankDelta:h.bankDelta}:{}),...(h.bankBalance!==undefined?{bankBalance:h.bankBalance}:{}),...(h.bankSettlement?{bankSettlement:true}:{})
-     };
-     _apResultsCache[key]=match;
-     try{await window.__neoFirebase.saveResult(key,match);}catch(e){console.warn('Espelhamento apResults:',e);}
-    }
-   }
-  }
- }
-}
-
-// Cole aqui a URL do seu Cloudflare Worker depois de publicar (ex.: https://mod-neo-discord.seuusuario.workers.dev/notify)
-const MOD_NEO_DISCORD_WORKER_URL = "";
-async function notifyDiscordMatch(archiveId){
- try{
-  if(!MOD_NEO_DISCORD_WORKER_URL || MOD_NEO_DISCORD_WORKER_URL.includes("COLE_A_URL")){
-   console.warn("Discord: configure a URL do Cloudflare Worker no HTML.");
-   return;
-  }
-  const idToken=await window.__neoFirebase?.getIdToken?.();
-  if(!idToken)throw new Error("Sessão Firebase não encontrada.");
-  const response=await fetch(MOD_NEO_DISCORD_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${idToken}`},body:JSON.stringify({archiveId})});
-  if(!response.ok){const detail=await response.text().catch(()=>"");throw new Error(`Worker respondeu ${response.status}: ${detail}`);}
-  console.info("Notificação enviada ao Discord.");
- }catch(error){
-  // A notificação não deve impedir que o resultado continue salvo no MOD NEO.
-  console.warn("Não foi possível enviar a notificação ao Discord:",error);
- }
-}
-
-async function recordResult(id,result){
- let all=rooms(),r=all[id];
- if(!r||r.creator!==me().username||!r.current||r.status==='closed')return;
- let c=r.current,n=r.players.length,first=!r.history.length,hi=Math.max(0,r.players.indexOf(c.host)),shares,total,bankDelta=0;
- shares=Array(n).fill(0);
- const hadPreviousWin=(r.history||[]).some(h=>h.result==='WIN');
- if(result==='WIN'){
-  if(!hadPreviousWin){
-   // 1ª PARTIDA WIN: (VALOR DO AP * 2) - JUROS - VALOR DO HOST (HOST = VALOR DO AP)
-   const hostVal=c.ap;
-   bankDelta=(2*c.ap)-c.fee-hostVal;
-   if(c.host)shares[hi]=hostVal;
-   total=bankDelta;
-  }else{
-   // 2ª+ PARTIDA WIN: SALDO + VALOR DO AP - JUROS
-   bankDelta=c.ap-c.fee;
-   total=bankDelta;
-  }
- }else{
-  // PARTIDAS NO WIN: SALDO - VALOR DO AP - JUROS
-  bankDelta=-(c.ap+c.fee);
-  total=bankDelta;
- }
- r.bankBalance=Number(r.bankBalance||0)+bankDelta;
- const roundNum=(r.history||[]).length+1;
- const archiveId=`${id}_${roundNum}`;
- const match={roomId:id,round:roundNum,result,total,ap:c.ap,fee:c.fee,host:!hadPreviousWin?c.host:null,players:[...r.players],shares,date:Date.now(),...(r.mode==='banca'?{mode:'banca',bankDelta,bankBalance:r.bankBalance}: {})};
-
- _apResultsCache=_apResultsCache||{};
- _apResultsCache[archiveId]=match;
-
- r.history=r.history||[];
- r.history.push({result,total,ap:c.ap,fee:c.fee,host:!hadPreviousWin?c.host:null,players:[...r.players],shares,date:match.date,...(r.mode==='banca'?{mode:'banca',bankDelta,bankBalance:r.bankBalance}: {})});
- r.current=null;
-
- _roomsCache[id]=r;
- _roomSnapshot[id]=JSON.parse(JSON.stringify(r));
-
- // Atualiza estatísticas locais imediatamente para que o ranking reflita o WIN/NO WIN na hora
- const matchesMap=buildAllMatchesMap();
- const u=users();
- for(const playerName of r.players){
-  if(u[playerName]){
-   u[playerName].stats=calcStatsFromMatches(playerName,matchesMap);
-  }
- }
- _usersCache=u;
-
- try{
-  await window.__neoFirebase?.saveRoom(id,r);
- }catch(e){
-  console.error('Falha ao salvar sala:',e);
-  alert('Não foi possível salvar o resultado da partida na sala.');
- }
-
- let archived=false;
- try{
-  await window.__neoFirebase?.saveResult(archiveId,match);
-  archived=true;
- }catch(e){
-  console.warn('Aviso ao arquivar em apResults:',e);
- }
- if(archived) await notifyDiscordMatch(archiveId);
-
- await syncAllApResultsAndUsers(true);
- renderRanking();
- renderMyRooms();
- openRoom(id);
-}
-
-async function closeRoom(id){
- let all=rooms(),r=all[id];
- if(!r||r.creator!==me().username)return;
- if(r.current)return alert('Registre o resultado da partida atual antes de encerrar a sala.');
- if(!confirm(r.mode==='banca'?'Encerrar as partidas desta sala? A banca continuará aberta e poderá ser encerrada separadamente.':'Encerrar esta sala? O histórico e os resultados continuarão salvos no ranking.'))return;
- await syncAllApResultsAndUsers(true);
- r.status='closed';
- _roomsCache[id]=r;
- _roomSnapshot[id]=JSON.parse(JSON.stringify(r));
- try{await window.__neoFirebase?.saveRoom(id,r);}catch(e){console.error('Falha ao encerrar sala:',e);}
- closeModal();
- renderMyRooms();
- renderRanking();
-}
-
-async function closeBank(id){
- let all=rooms(),r=all[id];
- if(!r||r.creator!==me().username||r.mode!=='banca'||r.bankClosed||r.current||r.status!=='closed')return;
- if(r.players.length!==r.size)return alert('A banca só pode ser encerrada quando todos os jogadores da sala estiverem presentes.');
- if(!confirm(`Encerrar a banca com saldo de ${money(r.bankBalance||0)} e dividir igualmente entre ${r.players.length} jogadores?`))return;
- const total=Number(r.bankBalance||0),shares=distributeCents(total,r.players.length,0);
- const roundNum=(r.history||[]).length+1,date=Date.now();
- const settlement={roomId:id,round:roundNum,result:'BANCA',total,ap:0,fee:0,host:null,players:[...r.players],shares,date,mode:'banca',bankSettlement:true};
- r.history=r.history||[];
- r.history.push({result:'BANCA',total,ap:0,fee:0,host:null,players:[...r.players],shares,date,mode:'banca',bankSettlement:true});
- r.bankClosed=true;r.bankSettled=true;r.status='closed';r.bankBalance=0;
- _roomsCache[id]=r;_roomSnapshot[id]=JSON.parse(JSON.stringify(r));_apResultsCache=_apResultsCache||{};_apResultsCache[`${id}_${roundNum}`]=settlement;
- try{await window.__neoFirebase?.saveRoom(id,r);await window.__neoFirebase?.saveResult(`${id}_${roundNum}`,settlement);}catch(e){console.error('Falha ao encerrar banca:',e);alert('Não foi possível salvar o encerramento da banca.');return;}
- await syncAllApResultsAndUsers(true);closeModal();renderMyRooms();renderRanking();
-}
-
-const MAP_ROLES=[
- {id:'RUSH',label:'RUSH',desc:'Entrada e pressão',icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 3 10 27h11l-2 18 19-27H26z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>'},
- {id:'SUP',label:'SUP',desc:'Suporte da equipe',icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 10v12c0 10-6.5 17-16 22C14.5 39 8 32 8 22V10z" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M24 14v18M15 23h18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'},
- {id:'GRAN',label:'GRAN',desc:'Controle com granadas',icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m18 12 5-5 9 3 2 7-4 4-13-4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 18c-7 6-9 16-3 22s16 4 22-3 4-16-3-22" fill="none" stroke="currentColor" stroke-width="3"/><path d="m27 5 3-3m4 7 5-1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'},
- {id:'JOKER',label:'JOKER',desc:'Função flexível',icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 13c5 0 7-7 15-7s10 7 15 7l-3 25c-7-3-17-3-24 0z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M17 21h.1M31 21h.1M18 30c4 4 8 4 12 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'},
- {id:'CPT',label:'CPT',desc:'Capitão da equipe',icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m7 13 10 9 7-15 7 15 10-9-4 25H11z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M12 43h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'}
-];
-let pendingMapRole='';
-
-function mapStatsOf(user){
- let m=user?.mapIndividual?.stats||{};
- return {
-  kills:Number(m.kills)||0,
-  matches:Number(m.matches)||0,
-  assists:Number(m.assists)||0,
-  damage:Number(m.damage)||0,
-  victories:Number(m.victories)||0
- };
-}
-
-function mapScore(st){
- let M=st.matches;
- if(M<=0)return 0;
- let performance=(st.kills+0.25*st.assists+st.damage/5000+1.5*st.victories)/(6*M);
- let consistency=Math.log2(1+M/30);
- return Math.max(0,Math.floor(10*Math.log2(1+performance/2)*consistency));
-}
-
-function renderMap(){
- let current=me();if(!current)return;
- let u=users(),mine=u[current.username]||{},map=mine.mapIndividual||{};
- let picker=$('mapRolePicker');
- let hasRole=!!map.role;
- picker.classList.toggle('role-picker-locked',hasRole);
- picker.innerHTML=MAP_ROLES.map(r=>`<button class="role-choice ${map.role===r.id?'selected':''}" type="button" onclick="chooseMapRole('${r.id}')"><span class="role-icon">${r.icon}</span><b>${r.label}</b><small>${r.desc}</small></button>`).join('');
- $('mapRoleStatus').innerHTML=hasRole?`Sua função atual: <b>${esc(map.role)}${map.role==='CPT'&&map.secondaryRole?' + '+esc(map.secondaryRole):''}</b><br><button class="btn secondary change-role-btn" type="button" onclick="toggleRolePicker()">ALTERAR FUNÇÃO</button>`:'Você ainda não escolheu uma função.';
- let players=Object.entries(u).sort((a,b)=>String(a[1].profile?.displayName||a[0]).localeCompare(String(b[1].profile?.displayName||b[0])));
- const statIcon={
-  kills:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.7 2.7m10.2 10.2 2.7 2.7m0-15.6-2.7 2.7M6.9 17.1l-2.7 2.7"/></svg>',
-  matches:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3l2 3h6l2-3h3a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3l-2-2H9L7 5Z"/><path d="M7 9v4m-2-2h4m7-1h.01M18 13h.01"/></svg>',
-  damage:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-2 7H5l6 4-2 9 10-12h-6l2-8Z"/><path d="M3 4 5 6m14 12 2 2M2 14h3m14-9 2-2"/></svg>',
-  assists:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12 2.2 2.2a2 2 0 0 0 2.8 0l4-4a2 2 0 0 0-2.8-2.8l-1.2 1.2"/><path d="m16 12 2.2 2.2a2 2 0 0 1-2.8 2.8l-2.1-2.1M8 12l-2.2 2.2a2 2 0 0 1-2.8-2.8l4-4a2 2 0 0 1 2.8 0l1.2 1.2"/><path d="m2 5 3-3m17 3-3-3"/></svg>',
-  victories:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 3h8m-7-3h6"/></svg>'
- };
- $('mapPlayerCards').innerHTML=players.map(([username,v])=>{
-  let m=v.mapIndividual||{},st=mapStatsOf(v),role=m.role||'NÃO DEFINIDA';
-  let secondary=m.secondaryRole?` + ${esc(m.secondaryRole)}`:'';
-  let avatar=safeImg(v.profile?.avatar||'');
-  return `<article class="map-player-card neo-card">
-   <div class="neo-card-bg"></div>
-   <div class="neo-card-content">
-    <header class="neo-score-panel">
-     <span class="neo-score-label">NEO SCORE</span>
-     <strong class="neo-score-value">${mapScore(st)}</strong>
-    </header>
-    <div class="neo-player-portrait">
-     ${avatar?`<img class="neo-player-avatar" src="${avatar}" alt="Avatar de ${esc(v.profile?.displayName||username)}">`:`<div class="neo-avatar-empty"><span>NEO</span><small>PLAYER</small></div>`}
-     <div class="neo-player-identity"><b>${esc(v.profile?.displayName||username)}</b><small>@${esc(username)}</small></div>
-    </div>
-    <div class="neo-role-panel"><small>FUNÇÃO</small><strong>${esc(role)}${secondary}</strong></div>
-    <div class="neo-stat-grid">
-     <div class="neo-stat"><span class="neo-stat-icon">${statIcon.kills}</span><small>KILL</small><b>${st.kills.toLocaleString('pt-BR')}</b></div>
-     <div class="neo-stat"><span class="neo-stat-icon">${statIcon.matches}</span><small>PARTIDAS</small><b>${st.matches.toLocaleString('pt-BR')}</b></div>
-     <div class="neo-stat"><span class="neo-stat-icon">${statIcon.damage}</span><small>DANO</small><b>${st.damage.toLocaleString('pt-BR')}</b></div>
-     <div class="neo-stat"><span class="neo-stat-icon">${statIcon.assists}</span><small>ASSISTÊNCIAS</small><b>${st.assists.toLocaleString('pt-BR')}</b></div>
-     <div class="neo-stat"><span class="neo-stat-icon">${statIcon.victories}</span><small>VITÓRIAS</small><b>${st.victories.toLocaleString('pt-BR')}</b></div>
-    </div>
-    <footer class="neo-card-footer"><span>MOD MAP INDIVIDUAL</span><span>ELITE PLAYER</span><span>2026</span></footer>
-   </div>
-  </article>`;
- }).join('')||'<div class="empty">Nenhum jogador cadastrado.</div>';
-}
-
-function toggleRolePicker(){let picker=$('mapRolePicker');picker.classList.toggle('role-picker-locked');if(!picker.classList.contains('role-picker-locked'))picker.scrollIntoView({behavior:'smooth',block:'center'})}
-
-function chooseMapRole(role){
- let current=me();if(!current||!MAP_ROLES.some(r=>r.id===role))return;
- if(role==='SUP'){pendingMapRole=role;openModal(`<div class="eyebrow">CONFIRMAR FUNÇÃO</div><h2>Tem certeza?</h2><p class="muted">Deseja salvar SUP como sua função?</p><div class="btnrow"><button class="btn" type="button" onclick="saveMapRole('SUP','')">SIM, CONFIRMAR</button><button class="btn secondary" type="button" onclick="closeModal()">VOLTAR</button></div>`);return}
- if(role==='CPT'){openModal(`<div class="eyebrow">FUNÇÃO DE CAPITÃO</div><h2>Escolha uma segunda função</h2><p class="muted">CPT exige que você selecione mais uma função.</p><div class="role-grid role-grid-secondary">${MAP_ROLES.filter(r=>r.id!=='CPT').map(r=>`<button class="role-choice" type="button" onclick="saveMapRole('CPT','${r.id}')"><span class="role-icon">${r.icon}</span><b>${r.label}</b><small>${r.desc}</small></button>`).join('')}</div>`);return}
- saveMapRole(role,'');
-}
-
-function saveMapRole(role,secondary){
- let current=me();if(!current)return;
- let u=users();
- u[current.username].mapIndividual=u[current.username].mapIndividual||{role:'',secondaryRole:'',stats:{kills:0,matches:0,assists:0,damage:0,victories:0}};
- u[current.username].mapIndividual.role=role;
- u[current.username].mapIndividual.secondaryRole=secondary||'';
- if(!u[current.username].mapIndividual.stats)u[current.username].mapIndividual.stats={kills:0,matches:0,assists:0,damage:0,victories:0};
- saveUsers(u);closeModal();renderMap();
-}
-
-function apStatsFor(username){
- const matches=buildAllMatchesMap();
- const computed=calcStatsFromMatches(username,matches);
- const saved=users()[username]?.stats||{};
- return {
-  matches:computed.matches>0?computed.matches:Number(saved.matches)||0,
-  wins:computed.wins>0?computed.wins:Number(saved.wins)||0,
-  losses:computed.losses>0?computed.losses:Number(saved.losses)||0,
-  balance:computed.matches>0?computed.balance:Number(saved.balance)||0,
-  profit:computed.profit>0?computed.profit:Number(saved.profit)||0,
-  loss:computed.loss>0?computed.loss:Number(saved.loss)||0
- };
-}
-
-function setRankingMode(mode){rankingMode=mode;renderRanking()}
-function setRankingSize(size){rankingSize=size;renderRanking()}
-function apTeamStats(size){
- const matches=buildAllMatchesMap(),teams=new Map();
- for(const h of matches.values()){
-  const room=rooms()[h.roomId]||{},n=Number(room.size||h.players?.length||0);if(n!==size||!Array.isArray(h.players)||h.players.length!==size)continue;
-  const key=[...h.players].sort().join('|');let t=teams.get(key);if(!t){t={players:[...h.players],matches:0,wins:0,losses:0,balance:0,profit:0,loss:0};teams.set(key,t);}
-  if(!h.bankSettlement){t.matches++;if(h.result==='WIN')t.wins++;else if(h.result==='NO WIN')t.losses++;}
-  for(const v0 of (h.shares||[])){const v=Number(v0)||0;t.balance+=v;if(v>0)t.profit+=v;if(v<0)t.loss+=Math.abs(v);}
- }
- return [...teams.values()].sort((a,b)=>b.balance-a.balance||b.wins-a.wins||b.profit-a.profit);
-}
-
+function go(p){page=p;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('on',b.dataset.p===p));['ranking','desempenho','config'].forEach(x=>$('p-'+x).classList.toggle('hidden',x!==p));if(p==='desempenho')renderCard();window.scrollTo(0,0)}
+function openCard(id){viewId=id;go('desempenho')}
+function render(){if(!me)return;$('mnm').textContent=me.display_name||me.username||'';$('mav').src=safeImg(me.avatar)||defAv(me.display_name||me.username);$('pav').src=pending||safeImg(me.avatar)||defAv($('dn').value||me.username);renderRanking();renderChips();renderAdmin();if(page==='desempenho')renderCard()}
 function renderRanking(){
- let arr=Object.entries(users()).sort((a,b)=>mapScore(mapStatsOf(b[1]))-mapScore(mapStatsOf(a[1])));
- $('rankHead').innerHTML='<tr><th>#</th><th>JOGADOR</th><th>FUNÇÃO</th><th>SCORE</th><th>KILL</th><th>PARTIDAS</th><th>VITÓRIAS</th><th>ASSIST.</th><th>DANO</th></tr>';
- $('rankRows').innerHTML=arr.map(([n,v],i)=>{let st=mapStatsOf(v),m=v.mapIndividual||{};return `<tr><td>${i+1}</td><td>${esc(v.profile?.displayName||n)}</td><td>${esc(m.role||'—')}${m.secondaryRole?' + '+esc(m.secondaryRole):''}</td><td><b>${mapScore(st)}</b></td><td>${st.kills}</td><td>${st.matches}</td><td>${st.victories}</td><td>${st.assists}</td><td>${st.damage}</td></tr>`}).join('')||'<tr><td colspan="9">Sem jogadores.</td></tr>';
+ const t=players.reduce((a,p)=>{a.k+=p.s.kills;a.b+=p.s.booyahs;a.d+=p.s.damage;a.o+=p.ovr;return a},{k:0,b:0,d:0,o:0}),st=(l,v)=>`<div class="stat"><small>${l}</small><b class="f">${v}</b></div>`;
+ $('team').innerHTML=`<div class="cards">${st('JOGADORES',players.length)}${st('KILLS DO TIME',fmt(t.k))}${st('BOOYAHS',fmt(t.b))}${st('OVR MÉDIO',players.length?Math.round(t.o/players.length):0)}</div>`;
+ $('rows').innerHTML=players.map((p,i)=>`<tr class="row" onclick="openCard('${esc(p.id)}')"><td class="pos">${i+1}</td><td><div class="pl"><img class="av" src="${av(p)}" alt=""><b>${esc(p.display_name||p.username)}</b></div></td><td>${tags(p)}</td><td>${fmt(p.s.matches)}</td><td>${fmt(p.s.booyahs)}</td><td>${fmt(p.s.kills)}</td><td>${p.s.matches?(p.s.kills/p.s.matches).toFixed(2):'0.00'}</td><td>${fmt(p.s.assists)}</td><td>${fmt(p.s.damage)}</td><td class="pos">${p.ovr}</td></tr>`).join('')||'<tr><td colspan="10"><div class="empty">Nenhum jogador ainda.</div></td></tr>';
 }
-
-function copyCode(id){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(id).then(()=>alert('Código copiado!')).catch(()=>alert('Código da sala: '+id))}else alert('Código da sala: '+id)}
-function openModal(html){$('modalContent').innerHTML=html;$('modal').classList.add('show')}
-function closeModal(){$('modal').classList.remove('show')}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('bio').addEventListener('input',countBio);
-
-function init(){window.__neoFirebase?.ready.then(()=>window.__neoFirebase.restore()).catch(e=>console.error('Firebase init',e));}
-
-const MOD_MAP_INDIVIDUAL_WORKER_URL = "https://COLE-A-URL-DO-NOVO-WORKER.workers.dev/notify";
-async function notifyMapIndividual(username,record){
- if(!MOD_MAP_INDIVIDUAL_WORKER_URL.startsWith('https://')||MOD_MAP_INDIVIDUAL_WORKER_URL.includes('COLE-A-URL'))return;
- const token=await window.__neoFirebase?.getIdToken?.();if(!token)return;
- const st=mapStatsOf(record),profile=record.profile||{};
- const res=await fetch(MOD_MAP_INDIVIDUAL_WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify({username,displayName:profile.displayName||username,role:record.mapIndividual?.role||'Não definida',stats:st,score:mapScore(st)})});
- if(!res.ok)throw new Error(`Worker respondeu HTTP ${res.status}`);
+function renderCard(){
+ const p=players.find(x=>x.id===(viewId||(me&&me.id)));if(!p)return $('card').innerHTML='<div class="empty">Jogador não encontrado.</div>';
+ const s=p.s,m=s.matches||1,tr=tier(p.ovr),bar=(l,v,max,txt)=>`<small class="muted">${l} · ${txt}</small><div class="bar"><i style="width:${Math.min(100,v/max*100)}%"></i></div>`;
+ $('card').innerHTML=`<div class="fc ${tr}"><div class="ovr">${p.ovr}</div><div class="tier">${tr}</div><img src="${av(p)}" alt=""><div class="nick">${esc(p.display_name||p.username)}</div><div class="roles">${tags(p)}</div><div class="fs"><div><b>${fmt(s.matches)}</b><small>PARTIDAS</small></div><div><b>${fmt(s.booyahs)}</b><small>BOOYAH</small></div><div><b>${fmt(s.kills)}</b><small>KILLS</small></div><div><b>${(s.kills/m).toFixed(2)}</b><small>K/PARTIDA</small></div><div><b>${fmt(s.assists)}</b><small>ASSIST.</small></div><div><b>${fmt(s.damage)}</b><small>DANO</small></div></div></div>
+ <div class="panel" style="max-width:340px;margin:auto">${bar('Kills por partida',s.kills/m,3,(s.kills/m).toFixed(2))}${bar('Taxa de Booyah',s.booyahs/m,.3,Math.round(s.booyahs/m*100)+'%')}${bar('Dano por partida',s.damage/m,1200,fmt(Math.round(s.damage/m)))}${bar('Assistências por partida',s.assists/m,1.5,(s.assists/m).toFixed(2))}<p class="muted" style="margin:6px 0 0">${esc(p.bio||'')}</p>${viewId&&viewId!==me.id?`<button class="btn s full" style="margin-top:10px" onclick="viewId=null;renderCard()">VER MEU CARD</button>`:''}</div>`;
 }
-
-function openAdminEntry(){
- if(!_authUser||!isAdminUid(_authUser.uid)){
-  $('adminCodeError').textContent='Acesso restrito ao administrador autorizado.';
-  $('adminLoginPanel').classList.remove('hidden');
-  return;
- }
- $('adminCodeError').textContent='';
- $('adminLoginPanel').classList.add('hidden');
- showAdminPanel();
-}
-
-function closeAdminLogin(){$('adminLoginPanel').classList.add('hidden');$('rankTablePanel').classList.remove('hidden')}
-function verifyAdminCode(){openAdminEntry()}
-
-function showAdminPanel(){
- $('rankTablePanel').classList.add('hidden');
- $('adminPanel').classList.remove('hidden');
- let arr=Object.entries(users());
- $('adminPlayer').innerHTML=arr.map(([n,v])=>`<option value="${esc(n)}">${esc(v.profile?.displayName||n)} (@${esc(n)})</option>`).join('');
- loadAdminPlayer();
-}
-
-function closeAdminPanel(){
- $('adminPanel').classList.add('hidden');
- $('rankTablePanel').classList.remove('hidden');
-}
-
-function loadAdminPlayer(){
- let n=$('adminPlayer').value,v=users()[n];if(!v)return;
- let m=mapStatsOf(v);
- $('adminFields').innerHTML=`<h3>MOD MAP INDIVIDUAL</h3>
- <p class="notice">Os valores são somados somente às estatísticas individuais deste modo.</p>
- <div class="admin-grid">${[['kills','ADD KILL',m.kills],['matches','ADD PARTIDAS',m.matches],['assists','ADD ASSISTÊNCIAS',m.assists],['damage','ADD DANO',m.damage],['victories','ADD VITÓRIAS',m.victories]].map(([id,label,cur])=>`<div class="field"><label>${label} <span class="muted">(Atual: ${cur})</span></label><input id="admMap_${id}" type="number" min="0" step="1" value="0" placeholder="0"></div>`).join('')}</div>
- <div class="btnrow"><button class="btn danger" type="button" onclick="resetAdminStats()">ZERAR ESTATÍSTICAS DO JOGADOR</button></div>`;
- $('adminMessage').textContent='';
-}
-
-function saveAdminStats(){
- let n=$('adminPlayer').value;if(!n)return;
- let fields=['admMap_kills','admMap_matches','admMap_assists','admMap_damage','admMap_victories'];
- let vals=[];
- for(const id of fields){
-  const raw=$(id)?.value;
-  if(raw===''||raw===undefined)return $('adminMessage').textContent='Preencha todos os campos com números inteiros iguais ou maiores que zero.';
-  const num=Number(raw);
-  if(!Number.isFinite(num)||!Number.isInteger(num)||!Number.isSafeInteger(num)||num<0)return $('adminMessage').textContent='Use somente números inteiros iguais ou maiores que zero.';
-  vals.push(num);
- }
- let u=users(),v=u[n];if(!v)return;
- let cur=mapStatsOf(v);
- v.mapIndividual=v.mapIndividual||{role:'',secondaryRole:'',stats:{}};
- v.mapIndividual.stats={kills:cur.kills+vals[0],matches:cur.matches+vals[1],assists:cur.assists+vals[2],damage:cur.damage+vals[3],victories:cur.victories+vals[4]};
- saveUsers(u);loadAdminPlayer();renderRanking();renderMap();
- notifyMapIndividual(n,v).catch(e=>console.warn('Notificação Discord MOD MAP INDIVIDUAL:',e));
- $('adminMessage').textContent='Estatísticas somadas e salvas!';
-}
-
-function resetAdminStats(){
- let n=$('adminPlayer').value;if(!n)return;
- if(!confirm('Zerar todas as estatísticas individuais do MOD MAP deste jogador?'))return;
- let u=users(),v=u[n];if(!v)return;
- v.mapIndividual=v.mapIndividual||{role:'',secondaryRole:'',stats:{}};
- v.mapIndividual.stats={kills:0,matches:0,assists:0,damage:0,victories:0};
- saveUsers(u);
- loadAdminPlayer();
- renderRanking();
- renderMap();
- $('adminMessage').textContent='Estatísticas zeradas!';
-}
+function renderChips(){$('chips').innerHTML=ROLES.map(r=>`<button type="button" class="chip ${roles.includes(r)?'on':''}" onclick="pickRole('${r}')">${r}</button>`).join('')}
+function pickRole(r){
+ if(r==='CPT')roles=roles.includes('CPT')?roles.filter(x=>x!=='CPT').slice(0,1):['CPT',...roles.slice(0,1)];
+ else if(roles.includes('CPT'))roles=['CPT',...(roles.includes(r)?[]:[r])];
+ else roles=[r];
+ renderChips()}
+async function saveRoles(){if(!roles.length)return toast('Escolha pelo menos uma função.','e');
+ await wrap('sr',async()=>{try{await fb.saveProfile(me.id,{roles});me.roles=[...roles];toast('Função salva!','ok');loadAll()}catch(e){console.error(e);toast('Não foi possível salvar a função.','e')}})}
+async function pickImg(e){const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return toast('Selecione uma imagem.','e');if(f.size>8e6)return toast('A imagem deve ter no máximo 8 MB.','e');
+ try{pending=await compress(f);render();toast('Foto pronta. Toque em SALVAR PERFIL.')}catch(x){toast('Não foi possível abrir essa imagem.','e')}}
+function compress(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{let w=i.width,h=i.height,k=Math.min(1,256/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);let d=c.toDataURL('image/jpeg',.7);if(d.length>180000)d=c.toDataURL('image/jpeg',.45);d.length>200000?no(new Error('big')):ok(d)};i.src=r.result};r.readAsDataURL(file)})}
+async function saveProfile(){const dn=$('dn').value.trim();if(!dn)return toast('Digite um nome.','e');
+ await wrap('sp',async()=>{const up={display_name:dn,bio:$('bio').value.trim()};if(pending)up.avatar=pending;
+  try{await fb.saveProfile(me.id,up);Object.assign(me,up);pending='';toast('Perfil salvo!','ok');loadAll()}catch(e){console.error(e);toast('Não foi possível salvar.','e')}})}
+function renderAdmin(){
+ if(!isAdmin){$('adm').innerHTML=`<p class="muted">Digite o código para liberar o modo admin.</p><div class="g2"><div class="field"><input id="code" type="password" placeholder="Código admin" autocomplete="off" onkeydown="if(event.key==='Enter')claim()"></div><div class="field"><button class="btn full" id="cb" onclick="claim()">ENTRAR NO MODO ADMIN</button></div></div>`;return}
+ $('adm').innerHTML=`<p class="muted">Os valores digitados são <b>somados</b> às estatísticas atuais do jogador.</p><div class="field"><label>Jogador</label><select id="ap" onchange="admInfo()">${players.map(p=>`<option value="${esc(p.id)}">${esc(p.display_name||p.username)} (@${esc(p.username)})</option>`).join('')}</select></div><div id="ai" class="muted"></div>
+ <div class="cards">${[['am','PARTIDAS'],['ab','BOOYAHS'],['ak','KILLS'],['aa','ASSIST.'],['ad','DANO']].map(([i,l])=>`<div class="field"><label>${l}</label><input id="${i}" type="number" min="0" step="1" value="0"></div>`).join('')}</div><button class="btn" id="asv" onclick="adminSave()">SOMAR E SALVAR</button>`;admInfo()}
+function admInfo(){const p=players.find(x=>x.id===$('ap')?.value);if(p&&$('ai'))$('ai').textContent=`Atual: ${p.s.matches} partidas · ${p.s.booyahs} booyah · ${p.s.kills} kills · ${p.s.assists} assist. · ${fmt(p.s.damage)} dano`}
+async function claim(){const c=$('code').value;if(!c)return;await wrap('cb',async()=>{let ok;try{ok=await fb.claimAdmin(me.id,c)}catch(e){console.error(e);return toast('Não foi possível verificar o código.','e')}if(!ok)return toast('Código incorreto.','e');isAdmin=true;toast('Modo admin liberado!','ok');renderAdmin()})}
+async function adminSave(){const v=['am','ab','ak','aa','ad'].map(i=>$(i).value.trim());
+ if(v.some(x=>x===''||!/^\d+$/.test(x)))return toast('Use números inteiros iguais ou maiores que zero.','e');
+ const[m,b,k,a,d]=v.map(Number),p=players.find(x=>x.id===$('ap').value);if(!p)return;
+ if(p.s.booyahs+b>p.s.matches+m)return toast('Booyahs não podem ser maiores que as partidas.','e');
+ if(![m,b,k,a,d].some(x=>x>0))return toast('Informe pelo menos um valor.','e');
+ await wrap('asv',async()=>{try{await fb.addStats(p.id,{matches:m,booyahs:b,kills:k,assists:a,damage:d})}catch(e){console.error(e);return toast('Não foi possível salvar (confira se você é admin).','e')}toast('Estatísticas somadas!','ok');await loadAll()})}
+[['lu',login],['lp',login],['ru',register],['rp',register],['rc',register]].forEach(([i,f])=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')f()}));
+setTimeout(()=>{if(!window.fb){$('setup').classList.remove('hidden');$('setup').textContent=window.fbConfigured===false?'Configure o firebaseConfig no final do arquivo.':'Não foi possível carregar o Firebase. Verifique sua conexão.'}},2500);
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, deleteUser } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyBcYdPHT_jug7Av0gY9ZuulVCmCD_lVNOI",authDomain:"mod-neo.firebaseapp.com",projectId:"mod-neo",storageBucket:"mod-neo.firebasestorage.app",messagingSenderId:"219596296534",appId:"1:219596296534:web:b19d3e7686ef9089c0c6f7"};
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, onSnapshot, writeBatch, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+// >>> COLE AQUI o firebaseConfig do SEU projeto (Console Firebase > Configurações do projeto > Seus apps > Web) <<<
+const firebaseConfig={apiKey:"AIzaSyAe83DQE-0cHjhU8W6SZnvYWPCmneIe_VE",authDomain:"neo-ef1a8.firebaseapp.com",projectId:"neo-ef1a8",storageBucket:"neo-ef1a8.firebasestorage.app",messagingSenderId:"364027367386",appId:"1:364027367386:web:d4d0c89d540cb274907ae3"};
+if(firebaseConfig.apiKey.startsWith("COLE")){window.fbConfigured=false}else{
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let currentNick="",userUnsub=null,roomUnsub=null,resultUnsub=null,creatingAccount=false;
-const alias=n=>`${n}@mod-neo.firebaseapp.com`;
-function err(code){const e=new Error(code);e.code=code;return e;}
-async function register(n,p){
- creatingAccount=true;let cred;try{cred=await createUserWithEmailAndPassword(auth,alias(n),p);
- await runTransaction(db,async tx=>{const nickRef=doc(db,"usernames",n),userRef=doc(db,"users",cred.user.uid);const nick=await tx.get(nickRef);if(nick.exists())throw err("nickname/taken");tx.set(nickRef,{uid:cred.user.uid,username:n,createdAt:serverTimestamp()});tx.set(userRef,{uid:cred.user.uid,username:n,profile:{displayName:n,bio:"",avatar:""},stats:{matches:0,wins:0,losses:0,balance:0,profit:0,loss:0},apAdminStats:{kills:0},map:{role:"",secondaryRole:"",stats:{kills:0,matches:0,assists:0,damage:0,victories:0}},mapIndividual:{role:"",secondaryRole:"",stats:{kills:0,matches:0,assists:0,damage:0,victories:0}},createdAt:serverTimestamp()});});creatingAccount=false;await activate(cred.user);}catch(e){creatingAccount=false;if(cred?.user){try{await deleteUser(cred.user)}catch{}}throw e;}
+const alias=n=>`${n}@divisionff.app`,err=c=>Object.assign(new Error(c),{code:c});
+let creating=false;
+window.fb={
+ async register(n,p){
+  creating=true;let cred;
+  try{
+   cred=await createUserWithEmailAndPassword(auth,alias(n),p);const uid=cred.user.uid,b=writeBatch(db);
+   b.set(doc(db,"usernames",n),{uid});
+   b.set(doc(db,"users",uid),{username:n,display_name:n,bio:"",avatar:"",roles:[],created_at:serverTimestamp()});
+   b.set(doc(db,"stats",uid),{matches:0,booyahs:0,kills:0,assists:0,damage:0});
+   try{await b.commit()}catch(e){throw e.code==="permission-denied"?err("nickname/taken"):e}
+   creating=false;window.onAuth({id:uid});
+  }catch(e){creating=false;if(cred?.user){try{await deleteUser(cred.user)}catch{}}throw e}
+ },
+ login:(n,p)=>signInWithEmailAndPassword(auth,alias(n),p),
+ logout:()=>signOut(auth),
+ async loadAll(){const[u,s]=await Promise.all([getDocs(collection(db,"users")),getDocs(collection(db,"stats"))]);const st={};s.forEach(d=>st[d.id]=d.data());return u.docs.map(d=>({id:d.id,...d.data(),s:st[d.id]||{}}))},
+ listen(cb){const a=onSnapshot(collection(db,"stats"),()=>cb()),b=onSnapshot(collection(db,"users"),()=>cb());return()=>{a();b()}},
+ saveProfile:(id,data)=>updateDoc(doc(db,"users",id),data),
+ async isAdmin(id){try{return(await getDoc(doc(db,"admins",id))).exists()}catch{return false}},
+ async claimAdmin(id,code){try{await setDoc(doc(db,"admins",id),{code});return true}catch(e){if(e.code==="permission-denied")return false;throw e}},
+ addStats:(id,v)=>updateDoc(doc(db,"stats",id),{matches:increment(v.matches),booyahs:increment(v.booyahs),kills:increment(v.kills),assists:increment(v.assists),damage:increment(v.damage)})
+};
+onAuthStateChanged(auth,u=>{if(creating)return;window.onAuth(u?{id:u.uid}:null)});
 }
-async function login(n,p){if(!/^[a-z0-9_]{3,18}$/.test(n))throw err("auth/invalid-credential");const user=await signInWithEmailAndPassword(auth,alias(n),p);const profile=await getDoc(doc(db,"users",user.user.uid));if(!profile.exists()||profile.data().username!==n){await signOut(auth);throw err("auth/invalid-credential");}}
-async function activate(user){const q=await getDoc(doc(db,"users",user.uid));if(!q.exists())throw err("profile/missing");const nick=q.data().username;subscribe(user.uid,nick);window._myUsername=nick;setTimeout(()=>window.openApp?.(),0);}
-function stopListeners(){if(userUnsub)userUnsub();if(roomUnsub)roomUnsub();if(resultUnsub)resultUnsub();userUnsub=roomUnsub=resultUnsub=null;}
-function subscribe(uid,nick){stopListeners();currentNick=nick;window._myUsername=nick;
- userUnsub=onSnapshot(collection(db,"users"),snap=>{
-  const all={};
-  snap.forEach(d=>{const x=d.data();if(x.username)all[x.username]={...x};});
-  window._usersCache=all;
-  window._userSnapshot=JSON.parse(JSON.stringify(all));
-  if(window.me?.()){
-   if(document.getElementById("app").classList.contains("hidden"))window.openApp?.();
-   else{window.renderRanking?.();window.renderMap?.();window.renderMyRooms?.();}
-  }
- });
- roomUnsub=onSnapshot(collection(db,"rooms"),snap=>{
-  const all={};
-  snap.forEach(d=>all[d.id]=d.data());
-  window._roomsCache=all;
-  window._roomSnapshot=JSON.parse(JSON.stringify(all));
-  if(window.me?.()&&!document.getElementById("app").classList.contains("hidden")){
-   window.renderMyRooms?.();
-   window.renderRanking?.();
-  }
- });
- resultUnsub=onSnapshot(collection(db,"apResults"),snap=>{
-  const all={};
-  snap.forEach(d=>all[d.id]={...d.data(),_archiveId:d.id});
-  window._apResultsCache=all;
-  if(window.me?.()&&!document.getElementById("app").classList.contains("hidden")){
-   window.renderRanking?.();
-  }
- },e=>console.warn('Aviso ao carregar apResults:',e));
-}
-const ready=new Promise((resolve,reject)=>{let first=true;onAuthStateChanged(auth,async user=>{window._authUser=user;if(!user){stopListeners();window._myUsername="";if(!first){document.getElementById("app")?.classList.add("hidden");document.getElementById("auth")?.classList.remove("hidden");}first=false;resolve();return;}if(creatingAccount)return;try{await activate(user);first=false;resolve();}catch(e){console.error(e);await signOut(auth);reject(e);}});});
-async function restore(){await ready;}
-async function saveUser(n,record,isSelf,isAdmin){
- const uid=isSelf?auth.currentUser.uid:(await getDoc(doc(db,"usernames",n))).data()?.uid;
- if(!uid)return;
- const refDoc=doc(db,"users",uid);
- const payload={...record,uid,username:n,updatedAt:serverTimestamp()};
- await setDoc(refDoc,payload,{merge:true});
-}
-async function saveResult(id,record){
- const user=auth.currentUser;if(!user)throw err('auth/required');
- const resultRef=doc(db,"apResults",id);
- await setDoc(resultRef,{...record,creator:currentNick||window._myUsername||"",createdBy:user.uid,createdAt:serverTimestamp()},{merge:true});
-}
-async function saveRoom(id,record){await setDoc(doc(db,"rooms",id),{...record,updatedAt:serverTimestamp()});}
-async function deleteRoom(id){await deleteDoc(doc(db,"rooms",id));}
-window.__neoFirebase={ready,register,login,restore,saveUser,saveRoom,saveResult,deleteRoom,getIdToken:()=>auth.currentUser?.getIdToken(),logout:()=>signOut(auth)};
-window.init?.();
-window.addEventListener("DOMContentLoaded",()=>{});
-</script>
-</body>
-         </html>
+</script></body></html>
