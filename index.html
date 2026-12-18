@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0907"><title>DIVISION FF</title>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0907"><title>NEO MAP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap">
 <style>
-:root{--bg:#0b0907;--line:#3a2a14;--o:#ff8a1f;--g:#ffc43d;--muted:#b3a48e;--green:#63f5bd;--red:#ff6b6b}
+:root{--bg:#08060d;--line:#38245a;--o:#b56cff;--g:#e5d2ff;--muted:#b9accb;--green:#8cf5d0;--red:#ff718f;--purple:#9b4dff}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,Arial,sans-serif;color:#fff6e8;min-height:100vh;background:radial-gradient(ellipse at 10% 0,#4a240055,transparent 38%),radial-gradient(ellipse at 95% 10%,#5a3a0044,transparent 32%),var(--bg);background-attachment:fixed}
 button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}h1,h2,h3,p{margin-top:0}
 .f,.brand,.logo,.eyebrow,.heading,.ovr,.big{font-family:Orbitron,Inter,sans-serif}
@@ -34,14 +34,121 @@ input,textarea,select{width:100%;min-width:0;background:#0c0905;color:#fff;borde
 .empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #5a3f1a;border-radius:12px;margin-top:14px}.green{color:var(--green)}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(max-width:760px){body{font-size:14px}.lay{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.nav{text-align:center;margin:0;padding:9px 3px;font-size:11px}.cards{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.um span{max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.main{padding:14px 11px 24px}}
+
+/* NEO MAP — roxo, branco e preto */
+:root{color-scheme:dark}
+body{
+  color:#f8f4ff;
+  background:
+    radial-gradient(ellipse at 12% 0%,#7b2cff30,transparent 38%),
+    radial-gradient(ellipse at 95% 12%,#a64dff20,transparent 34%),
+    #08060d;
+}
+.box,.panel{background:linear-gradient(145deg,#171020,#0d0a14);border-color:#59318a;box-shadow:0 12px 38px #0009,0 0 22px #9b4dff16}
+.logo,.brand,.eyebrow,.pos{color:#c58aff;text-shadow:0 0 12px #a64dff66}
+.sub,.muted{color:#b9accb}
+input,textarea,select{background:#0b0811;border-color:#563477;color:#fff}
+input:focus,textarea:focus,select:focus{border-color:#c58aff;box-shadow:0 0 0 3px #a64dff2b}
+.btn{background:linear-gradient(135deg,#d9b5ff,#8e3cff);color:#170b24;box-shadow:0 0 14px #9b4dff35}
+.btn.s,.chip{background:#21152f;color:#f3eaff;border-color:#684294}
+.chip.on,.nav.on,.nav:hover{background:linear-gradient(120deg,#382052,#211331);border-color:#b56cff;color:#fff;box-shadow:0 0 13px #9b4dff38}
+.nav{color:#c5b5d8}
+.top{background:#0b0812ed;border-color:#38245a}
+.av,.bav{background:#21152f;border-color:#b56cff;box-shadow:0 0 12px #9b4dff2c}
+.stat{background:#100b18;border-color:#43265f}
+.stat b{color:#e5d2ff}
+.tag{border-color:#9460c6;color:#ead9ff;background:#9b4dff12}
+tr.row:hover{background:#241632}
+th{color:#d4adff}
+td,th{border-bottom-color:#2b1b3b}
+.bar{background:#2b1b3b}
+.bar i{background:linear-gradient(90deg,#8e3cff,#e3c7ff)}
+.fc{--c1:#a855f7;--c2:#25103e;box-shadow:0 0 32px #9b4dff55}
+.fc.PRATA{--c1:#e9e2f2;--c2:#62536f}
+.fc.BRONZE{--c1:#b77be8;--c2:#3a2050}
+.fc.LENDA{--c1:#d36bff;--c2:#4b1684}
+.toast{background:#1b1027;border-color:#8e55c2;border-left-color:#c58aff}
+.side{border-color:#38245a}
+.empty{border-color:#684294}
+@keyframes neonPulse{0%,100%{box-shadow:0 0 10px #9b4dff20}50%{box-shadow:0 0 22px #9b4dff55}}
+@keyframes neonText{0%,100%{text-shadow:0 0 8px #a64dff55}50%{text-shadow:0 0 17px #c58affaa}}
+.brand,.logo{animation:neonText 3.2s ease-in-out infinite}
+.panel{animation:neonPulse 5s ease-in-out infinite}
+.btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn:hover{filter:brightness(1.12);box-shadow:0 0 20px #a64dff75;transform:translateY(-1px)}
+.nav,.chip,tr.row{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.tw{overflow:visible}
+.tw table{width:100%;min-width:0;table-layout:fixed}
+.tw th,.tw td{padding:7px 4px;font-size:clamp(9px,.78vw,11px);white-space:normal;overflow-wrap:anywhere}
+.tw th{font-size:clamp(8px,.7vw,10px);letter-spacing:0}
+.tw th:nth-child(1),.tw td:nth-child(1){width:4%;text-align:center}
+.tw th:nth-child(2),.tw td:nth-child(2){width:18%}
+.tw th:nth-child(3),.tw td:nth-child(3){width:13%}
+.tw th:nth-child(4),.tw td:nth-child(4){width:7%}
+.tw th:nth-child(5),.tw td:nth-child(5){width:8%}
+.tw th:nth-child(6),.tw td:nth-child(6){width:7%}
+.tw th:nth-child(7),.tw td:nth-child(7){width:8%}
+.tw th:nth-child(8),.tw td:nth-child(8){width:9%}
+.tw th:nth-child(9),.tw td:nth-child(9){width:10%}
+.tw th:nth-child(10),.tw td:nth-child(10){width:7%}
+.pl{gap:5px;min-width:0}
+.pl b{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:inherit}
+.pl .av{width:25px;height:25px}
+.tag{font-size:8px;padding:1px 4px;margin:1px}
+@media(max-width:900px){
+  .tw th:nth-child(3),.tw td:nth-child(3),
+  .tw th:nth-child(8),.tw td:nth-child(8),
+  .tw th:nth-child(9),.tw td:nth-child(9){display:none}
+  .tw th:nth-child(1),.tw td:nth-child(1){width:7%}
+  .tw th:nth-child(2),.tw td:nth-child(2){width:32%}
+  .tw th:nth-child(4),.tw td:nth-child(4){width:13%}
+  .tw th:nth-child(5),.tw td:nth-child(5){width:14%}
+  .tw th:nth-child(6),.tw td:nth-child(6){width:13%}
+  .tw th:nth-child(7),.tw td:nth-child(7){width:12%}
+  .tw th:nth-child(10),.tw td:nth-child(10){width:9%}
+}
+@media(max-width:560px){
+  body{font-size:13px}
+  .top{height:54px;padding:0 10px}
+  .brand{font-size:14px;letter-spacing:1.5px}
+  .um{gap:6px;font-size:11px}
+  .um .av{width:29px;height:29px}
+  .lay{grid-template-columns:1fr;min-height:calc(100vh - 54px)}
+  .side{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 8px;gap:5px}
+  .nav{font-size:10px;padding:8px 2px}
+  .main{padding:12px 9px 22px}
+  .heading{font-size:21px}
+  .panel{padding:9px;margin-top:10px;border-radius:11px}
+  .cards{gap:7px;margin-top:10px}
+  .stat{padding:8px}
+  .stat small{font-size:9px}
+  .stat b{font-size:16px}
+  .tw th,.tw td{padding:7px 2px;font-size:9px;line-height:1.25}
+  .tw th{font-size:8px}
+  .tw th:nth-child(7),.tw td:nth-child(7){display:none}
+  .tw th:nth-child(1),.tw td:nth-child(1){width:8%}
+  .tw th:nth-child(2),.tw td:nth-child(2){width:37%}
+  .tw th:nth-child(4),.tw td:nth-child(4){width:14%}
+  .tw th:nth-child(5),.tw td:nth-child(5){width:15%}
+  .tw th:nth-child(6),.tw td:nth-child(6){width:14%}
+  .tw th:nth-child(10),.tw td:nth-child(10){width:12%}
+  .pl{gap:4px}
+  .pl .av{width:22px;height:22px}
+  .pos{font-size:10px}
+  .tag{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand,.logo,.panel{animation:none!important}
+}
+
 </style></head><body>
-<section id="auth" class="wrap"><div class="box"><div class="logo">DIVISION FF</div><p class="sub">ESTATÍSTICAS · MAPA ABERTO</p>
+<section id="auth" class="wrap"><div class="box"><div class="logo">NEO MAP</div><p class="sub">NEON ESPORTS · RANKING & PERFORMANCE</p>
 <div id="setup" class="err hidden">Configure o firebaseConfig no final do arquivo.</div>
 <div id="lf"><h2>Entrar</h2><div class="field"><label>Usuário</label><input id="lu" autocomplete="username"></div><div class="field"><label>Senha</label><input id="lp" type="password" autocomplete="current-password"></div><button class="btn full" id="lb" type="button" onclick="login()">FAZER LOGIN</button><div id="le" class="err"></div><p class="sw">Não tem conta? <span class="link" onclick="sw(1)">Criar conta</span></p></div>
 <div id="rf" class="hidden"><h2>Criar conta</h2><div class="field"><label>Usuário (3-18: letras, números, _)</label><input id="ru" autocomplete="username"></div><div class="field"><label>Senha</label><input id="rp" type="password" autocomplete="new-password"></div><div class="field"><label>Confirmar senha</label><input id="rc" type="password" autocomplete="new-password"></div><button class="btn full" id="rb" type="button" onclick="register()">CRIAR CONTA</button><div id="re" class="err"></div><p class="sw">Já tem conta? <span class="link" onclick="sw(0)">Fazer login</span></p></div></div></section>
-<section id="app" class="hidden"><header class="top"><div class="brand">DIVISION FF</div><div class="um"><img id="mav" class="av" alt=""><span id="mnm"></span><button class="btn s" style="padding:7px 10px" onclick="logout()">SAIR</button></div></header>
+<section id="app" class="hidden"><header class="top"><div class="brand">NEO MAP</div><div class="um"><img id="mav" class="av" alt=""><span id="mnm"></span><button class="btn s" style="padding:7px 10px" onclick="logout()">SAIR</button></div></header>
 <div class="lay"><aside class="side"><button class="nav" data-p="ranking" onclick="go('ranking')">♛ RANKING</button><button class="nav" data-p="desempenho" onclick="go('desempenho')">▲ DESEMPENHO</button><button class="nav" data-p="config" onclick="go('config')">⚙ CONFIG</button></aside>
-<main class="main"><section id="p-ranking"><div class="eyebrow">CLASSIFICAÇÃO DO TIME</div><h1 class="heading">RANKING</h1><div id="team"></div><div class="panel"><div class="tw"><table><thead><tr><th>#</th><th>JOGADOR</th><th>FUNÇÃO</th><th>PART.</th><th>BOOYAH</th><th>KILLS</th><th>K/P</th><th>ASSIST.</th><th>DANO</th><th>OVR</th></tr></thead><tbody id="rows"></tbody></table></div></div><p class="muted" style="margin-top:10px">Toque em um jogador para ver o card dele.</p></section>
+<main class="main"><section id="p-ranking"><div class="eyebrow">NEO MAP · CLASSIFICAÇÃO DO TIME</div><h1 class="heading">RANKING</h1><div id="team"></div><div class="panel"><div class="tw"><table><thead><tr><th>#</th><th>JOGADOR</th><th>FUNÇÃO</th><th>PART.</th><th>BOOYAH</th><th>KILLS</th><th>K/P</th><th>ASSIST.</th><th>DANO</th><th>OVR</th></tr></thead><tbody id="rows"></tbody></table></div></div><p class="muted" style="margin-top:10px">Toque em um jogador para ver o card dele.</p></section>
 <section id="p-desempenho" class="hidden"><div class="eyebrow">CARD DO JOGADOR</div><h1 class="heading">DESEMPENHO</h1><div id="card"></div></section>
 <section id="p-config" class="hidden"><div class="eyebrow">PERSONALIZAÇÃO</div><h1 class="heading">CONFIG</h1>
 <div class="panel"><div class="ph"><img id="pav" class="bav" alt=""><div><h3 style="margin:0">Sua imagem</h3><label class="up">ALTERAR FOTO<input id="file" type="file" accept="image/*" onchange="pickImg(event)"></label></div></div>
