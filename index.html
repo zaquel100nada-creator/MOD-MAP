@@ -1,154 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0907"><title>NEO MAP</title>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09070b"><title>MAP NEO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap">
 <style>
-:root{--bg:#08060d;--line:#38245a;--o:#b56cff;--g:#e5d2ff;--muted:#b9accb;--green:#8cf5d0;--red:#ff718f;--purple:#9b4dff}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,Arial,sans-serif;color:#fff6e8;min-height:100vh;background:radial-gradient(ellipse at 10% 0,#4a240055,transparent 38%),radial-gradient(ellipse at 95% 10%,#5a3a0044,transparent 32%),var(--bg);background-attachment:fixed}
+
+:root{--bg:#09070b;--line:#512b49;--o:#ff69c9;--g:#ffd7f1;--muted:#c5b5c1;--green:#8fffd0;--red:#ff7aa8;--pink:#ff4fbd;--white:#fff}
+*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;font:14px/1.45 Inter,Arial,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 8% 0,#ff4fbd24,transparent 36%),radial-gradient(ellipse at 92% 12%,#fff1fa12,transparent 32%),linear-gradient(135deg,#09070b,#100914 55%,#08070a);background-attachment:fixed}
 button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}h1,h2,h3,p{margin-top:0}
 .f,.brand,.logo,.eyebrow,.heading,.ovr,.big{font-family:Orbitron,Inter,sans-serif}
-.wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.box{width:min(420px,100%);background:linear-gradient(145deg,#1c140a,#120d07);border:1px solid #5a3a12;border-radius:18px;padding:28px;box-shadow:0 20px 70px #000a,0 0 40px #ff8a1f18;animation:up .5s both}
-.logo{font-size:24px;font-weight:900;letter-spacing:3px;color:var(--o);text-shadow:0 0 18px #ff8a1f88}.sub{color:var(--muted);font-size:12px;letter-spacing:2px;margin:4px 0 20px}
-.field{margin:12px 0}label{display:block;font-size:12px;color:#d8c8ae;margin-bottom:5px}
-input,textarea,select{width:100%;min-width:0;background:#0c0905;color:#fff;border:1px solid #4a3418;border-radius:9px;padding:11px 12px;outline:0}input:focus,textarea:focus,select:focus{border-color:var(--o);box-shadow:0 0 0 3px #ff8a1f22}textarea{resize:vertical;min-height:76px}
-.btn{border:0;border-radius:10px;background:linear-gradient(135deg,#ffb12e,#ff6a00);color:#1a0d00;font-weight:800;padding:11px 16px;font-size:13px;transition:.15s}.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.55}
-.btn.s{background:#21170b;color:#eee;border:1px solid #5a3f1a}.btn.full{width:100%}.link{color:var(--g);cursor:pointer;font-weight:700}.err{color:#ff8585;font-size:13px;min-height:18px;margin-top:8px}.sw{text-align:center;color:var(--muted);font-size:14px;margin:14px 0 0}
-.top{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,3vw,34px);background:#0d0a06f2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
-.brand{font-weight:900;letter-spacing:2px;color:var(--o)}.um{display:flex;align-items:center;gap:9px;font-size:13px}.av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#2a1b08;border:1px solid #7a5018;flex-shrink:0}
-.lay{display:grid;grid-template-columns:190px minmax(0,1fr);max-width:1180px;margin:auto;min-height:calc(100vh - 60px)}.side{padding:20px 12px;border-right:1px solid var(--line)}
-.nav{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;color:#b9a888;margin:4px 0;padding:11px 12px;font-weight:700;font-size:12px}.nav.on,.nav:hover{background:#2a1a08;border-color:#a8691b;color:var(--g)}
-.main{padding:clamp(16px,3vw,30px);min-width:0;animation:up .35s both}.eyebrow{color:var(--o);font-size:11px;letter-spacing:2px;font-weight:700}.heading{font-size:clamp(21px,2.4vw,28px);margin:4px 0}.muted{color:var(--muted);font-size:13px}
-.panel{background:linear-gradient(145deg,#1b130a,#110c06);border:1px solid #432d12;border-radius:14px;padding:clamp(14px,2vw,20px);margin-top:14px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.stat{background:#0f0b06;border:1px solid #432d12;border-radius:12px;padding:12px}.stat small{color:var(--muted);font-size:10px;letter-spacing:.6px}.stat b{display:block;color:var(--g);font-size:19px}
-.tw{overflow:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #2c1f0f;font-size:13px;white-space:nowrap}th{color:var(--o);font-size:11px;letter-spacing:.5px}tr.row{cursor:pointer;transition:.15s}tr.row:hover{background:#25180a}
-.pl{display:flex;align-items:center;gap:9px}.tag{display:inline-block;border:1px solid #a8691b;color:var(--g);padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;margin-right:4px}.pos{font:800 14px Orbitron;color:var(--g)}
-.ph{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px}.bav{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#2a1b08;border:2px solid var(--o)}.up{color:var(--g);font-size:13px;font-weight:700;cursor:pointer}.up input{display:none}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{background:#21170b;color:#ddd;border:1px solid #5a3f1a;border-radius:20px;padding:8px 14px;font-weight:800;font-size:12px}.chip.on{background:linear-gradient(135deg,#ffb12e,#ff6a00);color:#1a0d00;border-color:transparent}
-.fc{--c1:#ffb12e;--c2:#a54a00;width:min(340px,100%);margin:16px auto;border-radius:22px;padding:22px;text-align:center;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2) 70%);box-shadow:0 0 40px color-mix(in srgb,var(--c1) 45%,transparent);position:relative;overflow:hidden;animation:up .5s both}
-.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff3 50%,transparent 65%);pointer-events:none}
-.fc.PRATA{--c1:#dfe6ee;--c2:#5d6b7a}.fc.BRONZE{--c1:#d49a63;--c2:#6b3d17}.fc.LENDA{--c1:#ff4fd8;--c2:#4a0a8a}
-.fc .ovr{font-size:58px;font-weight:900;line-height:1;text-shadow:0 2px 12px #0006}.fc .tier{font:700 11px Orbitron;letter-spacing:3px;opacity:.9}.fc img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff8;margin:10px 0;background:#0004}
-.fc .nick{font:800 20px Orbitron;margin:2px 0}.fc .roles{margin:6px 0 12px}.fc .roles .tag{border-color:#fff9;color:#fff;background:#0003}
-.fs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#0003;border-radius:14px;padding:12px}.fs b{display:block;font:800 17px Orbitron}.fs small{font-size:9px;letter-spacing:1px;opacity:.85}
-.bar{height:7px;border-radius:5px;background:#2a1b08;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--g))}
-#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(420px,calc(100% - 24px));pointer-events:none}.toast{background:#21150a;border:1px solid #a8691b;border-left:4px solid var(--o);padding:11px 14px;border-radius:10px;font-size:13px;animation:up .25s both}.toast.e{border-left-color:var(--red)}.toast.ok{border-left-color:var(--green)}
-.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #5a3f1a;border-radius:12px;margin-top:14px}.green{color:var(--green)}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-@media(max-width:760px){body{font-size:14px}.lay{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.nav{text-align:center;margin:0;padding:9px 3px;font-size:11px}.cards{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.um span{max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.main{padding:14px 11px 24px}}
-
-/* NEO MAP — roxo, branco e preto */
-:root{color-scheme:dark}
-body{
-  color:#f8f4ff;
-  background:
-    radial-gradient(ellipse at 12% 0%,#7b2cff30,transparent 38%),
-    radial-gradient(ellipse at 95% 12%,#a64dff20,transparent 34%),
-    #08060d;
-}
-.box,.panel{background:linear-gradient(145deg,#171020,#0d0a14);border-color:#59318a;box-shadow:0 12px 38px #0009,0 0 22px #9b4dff16}
-.logo,.brand,.eyebrow,.pos{color:#c58aff;text-shadow:0 0 12px #a64dff66}
-.sub,.muted{color:#b9accb}
-input,textarea,select{background:#0b0811;border-color:#563477;color:#fff}
-input:focus,textarea:focus,select:focus{border-color:#c58aff;box-shadow:0 0 0 3px #a64dff2b}
-.btn{background:linear-gradient(135deg,#d9b5ff,#8e3cff);color:#170b24;box-shadow:0 0 14px #9b4dff35}
-.btn.s,.chip{background:#21152f;color:#f3eaff;border-color:#684294}
-.chip.on,.nav.on,.nav:hover{background:linear-gradient(120deg,#382052,#211331);border-color:#b56cff;color:#fff;box-shadow:0 0 13px #9b4dff38}
-.nav{color:#c5b5d8}
-.top{background:#0b0812ed;border-color:#38245a}
-.av,.bav{background:#21152f;border-color:#b56cff;box-shadow:0 0 12px #9b4dff2c}
-.stat{background:#100b18;border-color:#43265f}
-.stat b{color:#e5d2ff}
-.tag{border-color:#9460c6;color:#ead9ff;background:#9b4dff12}
-tr.row:hover{background:#241632}
-th{color:#d4adff}
-td,th{border-bottom-color:#2b1b3b}
-.bar{background:#2b1b3b}
-.bar i{background:linear-gradient(90deg,#8e3cff,#e3c7ff)}
-.fc{--c1:#a855f7;--c2:#25103e;box-shadow:0 0 32px #9b4dff55}
-.fc.PRATA{--c1:#e9e2f2;--c2:#62536f}
-.fc.BRONZE{--c1:#b77be8;--c2:#3a2050}
-.fc.LENDA{--c1:#d36bff;--c2:#4b1684}
-.toast{background:#1b1027;border-color:#8e55c2;border-left-color:#c58aff}
-.side{border-color:#38245a}
-.empty{border-color:#684294}
-@keyframes neonPulse{0%,100%{box-shadow:0 0 10px #9b4dff20}50%{box-shadow:0 0 22px #9b4dff55}}
-@keyframes neonText{0%,100%{text-shadow:0 0 8px #a64dff55}50%{text-shadow:0 0 17px #c58affaa}}
-.brand,.logo{animation:neonText 3.2s ease-in-out infinite}
-.panel{animation:neonPulse 5s ease-in-out infinite}
-.btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
-.btn:hover{filter:brightness(1.12);box-shadow:0 0 20px #a64dff75;transform:translateY(-1px)}
-.nav,.chip,tr.row{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
-.tw{overflow:visible}
-.tw table{width:100%;min-width:0;table-layout:fixed}
-.tw th,.tw td{padding:7px 4px;font-size:clamp(9px,.78vw,11px);white-space:normal;overflow-wrap:anywhere}
-.tw th{font-size:clamp(8px,.7vw,10px);letter-spacing:0}
-.tw th:nth-child(1),.tw td:nth-child(1){width:4%;text-align:center}
-.tw th:nth-child(2),.tw td:nth-child(2){width:18%}
-.tw th:nth-child(3),.tw td:nth-child(3){width:13%}
-.tw th:nth-child(4),.tw td:nth-child(4){width:7%}
-.tw th:nth-child(5),.tw td:nth-child(5){width:8%}
-.tw th:nth-child(6),.tw td:nth-child(6){width:7%}
-.tw th:nth-child(7),.tw td:nth-child(7){width:8%}
-.tw th:nth-child(8),.tw td:nth-child(8){width:9%}
-.tw th:nth-child(9),.tw td:nth-child(9){width:10%}
-.tw th:nth-child(10),.tw td:nth-child(10){width:7%}
-.pl{gap:5px;min-width:0}
-.pl b{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:inherit}
-.pl .av{width:25px;height:25px}
-.tag{font-size:8px;padding:1px 4px;margin:1px}
-@media(max-width:900px){
-  .tw th:nth-child(3),.tw td:nth-child(3),
-  .tw th:nth-child(8),.tw td:nth-child(8),
-  .tw th:nth-child(9),.tw td:nth-child(9){display:none}
-  .tw th:nth-child(1),.tw td:nth-child(1){width:7%}
-  .tw th:nth-child(2),.tw td:nth-child(2){width:32%}
-  .tw th:nth-child(4),.tw td:nth-child(4){width:13%}
-  .tw th:nth-child(5),.tw td:nth-child(5){width:14%}
-  .tw th:nth-child(6),.tw td:nth-child(6){width:13%}
-  .tw th:nth-child(7),.tw td:nth-child(7){width:12%}
-  .tw th:nth-child(10),.tw td:nth-child(10){width:9%}
-}
-@media(max-width:560px){
-  body{font-size:13px}
-  .top{height:54px;padding:0 10px}
-  .brand{font-size:14px;letter-spacing:1.5px}
-  .um{gap:6px;font-size:11px}
-  .um .av{width:29px;height:29px}
-  .lay{grid-template-columns:1fr;min-height:calc(100vh - 54px)}
-  .side{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 8px;gap:5px}
-  .nav{font-size:10px;padding:8px 2px}
-  .main{padding:12px 9px 22px}
-  .heading{font-size:21px}
-  .panel{padding:9px;margin-top:10px;border-radius:11px}
-  .cards{gap:7px;margin-top:10px}
-  .stat{padding:8px}
-  .stat small{font-size:9px}
-  .stat b{font-size:16px}
-  .tw th,.tw td{padding:7px 2px;font-size:9px;line-height:1.25}
-  .tw th{font-size:8px}
-  .tw th:nth-child(7),.tw td:nth-child(7){display:none}
-  .tw th:nth-child(1),.tw td:nth-child(1){width:8%}
-  .tw th:nth-child(2),.tw td:nth-child(2){width:37%}
-  .tw th:nth-child(4),.tw td:nth-child(4){width:14%}
-  .tw th:nth-child(5),.tw td:nth-child(5){width:15%}
-  .tw th:nth-child(6),.tw td:nth-child(6){width:14%}
-  .tw th:nth-child(10),.tw td:nth-child(10){width:12%}
-  .pl{gap:4px}
-  .pl .av{width:22px;height:22px}
-  .pos{font-size:10px}
-  .tag{font-size:7px}
-}
-@media(prefers-reduced-motion:reduce){
-  .brand,.logo,.panel{animation:none!important}
-}
-
+.wrap{min-height:100vh;display:grid;place-items:center;padding:16px}.box{width:min(420px,100%);background:linear-gradient(145deg,#1b1020,#100b14);border:1px solid #a83d83;border-radius:18px;padding:26px;box-shadow:0 20px 70px #000b,0 0 28px #ff4fbd20;animation:up .5s both}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px;color:var(--o);text-shadow:0 0 8px #ff69c9,0 0 22px #ff4fbd99}.sub{color:var(--muted);font-size:12px;letter-spacing:2px;margin:4px 0 20px}
+.field{margin:12px 0}label{display:block;font-size:12px;color:#ead7e5;margin-bottom:5px}
+input,textarea,select{width:100%;min-width:0;background:#0c0810;color:#fff;border:1px solid #633052;border-radius:9px;padding:10px 11px;outline:0}input:focus,textarea:focus,select:focus{border-color:var(--o);box-shadow:0 0 0 3px #ff69c922,0 0 14px #ff69c933}textarea{resize:vertical;min-height:76px}
+.btn{border:1px solid #ff9cdb;border-radius:9px;background:linear-gradient(135deg,#ff8bd5,#e83ca9);color:#190b16;font-weight:800;padding:10px 14px;font-size:12px;box-shadow:0 0 14px #ff4fbd33;transition:.18s}.btn:hover{filter:brightness(1.12);box-shadow:0 0 20px #ff4fbd77}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.55}.btn.s{background:#211425;color:#f9eefa;border:1px solid #633052}.btn.full{width:100%}.link{color:var(--g);cursor:pointer;font-weight:700}.err{color:#ff9bbd;font-size:13px;min-height:18px;margin-top:8px}.sw{text-align:center;color:var(--muted);font-size:14px;margin:14px 0 0}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(10px,2.5vw,28px);background:#0d0912ed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);box-shadow:0 3px 22px #ff4fbd12}
+.brand{font-weight:900;letter-spacing:2px;color:var(--o);text-shadow:0 0 12px #ff69c988}.um{display:flex;align-items:center;gap:8px;font-size:12px}.av{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#2a1528;border:1px solid #ff69c9;flex-shrink:0;box-shadow:0 0 10px #ff69c944}
+.lay{display:grid;grid-template-columns:170px minmax(0,1fr);max-width:1280px;width:100%;margin:auto;min-height:calc(100vh - 56px)}.side{padding:16px 10px;border-right:1px solid var(--line)}
+.nav{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;color:#cbb9ca;margin:3px 0;padding:10px;font-weight:700;font-size:11px}.nav.on,.nav:hover{background:#29152a;border-color:#a83d83;color:#ffd7f1;box-shadow:inset 0 0 14px #ff4fbd14,0 0 12px #ff4fbd1c}
+.main{padding:clamp(12px,2.3vw,24px);min-width:0;animation:up .35s both}.eyebrow{color:var(--o);font-size:10px;letter-spacing:2px;font-weight:700;text-shadow:0 0 10px #ff69c977}.heading{font-size:clamp(19px,2.2vw,26px);margin:3px 0}.muted{color:var(--muted);font-size:12px}
+.panel{background:linear-gradient(145deg,#1a101e,#100b14);border:1px solid #512b49;border-radius:12px;padding:clamp(10px,1.5vw,16px);margin-top:12px;box-shadow:0 0 18px #ff4fbd0c}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.stat{background:#100b14;border:1px solid #512b49;border-radius:10px;padding:9px}.stat small{color:var(--muted);font-size:9px;letter-spacing:.5px}.stat b{display:block;color:var(--g);font-size:17px;text-shadow:0 0 10px #ff69c955}
+.tw{width:100%;overflow:visible}table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:0}th,td{text-align:center;padding:8px 4px;border-bottom:1px solid #392238;font-size:11px;white-space:normal;overflow-wrap:anywhere}th{color:var(--o);font-size:9px;letter-spacing:.25px;text-shadow:0 0 8px #ff69c966}tr.row{cursor:pointer;transition:.15s}tr.row:hover{background:#ff4fbd12}
+th:nth-child(1),td:nth-child(1){width:4%}th:nth-child(2),td:nth-child(2){width:19%;text-align:left}th:nth-child(3),td:nth-child(3){width:15%}th:nth-child(n+4),td:nth-child(n+4){width:7.75%}
+.pl{display:flex;align-items:center;gap:5px;min-width:0}.pl .av{width:25px;height:25px}.pl b{font-size:10px;overflow-wrap:anywhere;min-width:0}.tag{display:inline-block;border:1px solid #b64d91;color:#ffd7f1;padding:1px 5px;border-radius:20px;font-size:8px;font-weight:700;margin:1px;background:#ff4fbd0b}.pos{font:800 12px Orbitron;color:var(--g);text-shadow:0 0 8px #ff69c977}
+.ph{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:10px}.bav{width:68px;height:68px;border-radius:50%;object-fit:cover;background:#2a1528;border:2px solid var(--o);box-shadow:0 0 14px #ff69c955}.up{color:var(--g);font-size:12px;font-weight:700;cursor:pointer}.up input{display:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.chip{background:#211425;color:#eee;border:1px solid #633052;border-radius:20px;padding:7px 12px;font-weight:800;font-size:11px}.chip.on{background:linear-gradient(135deg,#ff8bd5,#e83ca9);color:#190b16;border-color:transparent;box-shadow:0 0 12px #ff4fbd66}
+.fc{--c1:#ff8bd5;--c2:#6f2458;width:min(320px,100%);margin:14px auto;border-radius:18px;padding:18px;text-align:center;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2) 70%);box-shadow:0 0 30px #ff4fbd55;position:relative;overflow:hidden;animation:up .5s both}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff3 50%,transparent 65%);pointer-events:none;animation:shine 5s linear infinite}
+.fc.PRATA{--c1:#f4eaf2;--c2:#786879}.fc.BRONZE{--c1:#d49aaf;--c2:#68344f}.fc.LENDA{--c1:#ff4fd8;--c2:#4a0a8a}
+.fc .ovr{font-size:52px;font-weight:900;line-height:1;text-shadow:0 2px 12px #0006}.fc .tier{font:700 10px Orbitron;letter-spacing:3px;opacity:.9}.fc img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #fff8;margin:9px 0;background:#0004}
+.fc .nick{font:800 18px Orbitron;margin:2px 0}.fc .roles{margin:6px 0 10px}.fc .roles .tag{border-color:#fff9;color:#fff;background:#0003}
+.fs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#0003;border-radius:12px;padding:10px}.fs b{display:block;font:800 15px Orbitron}.fs small{font-size:8px;letter-spacing:.8px;opacity:.85}
+.bar{height:6px;border-radius:5px;background:#2a1b2b;overflow:hidden;margin:4px 0 9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4fbd,#fff)}
+#toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:grid;gap:7px;z-index:50;width:min(420px,calc(100% - 24px));pointer-events:none}.toast{background:#211425;border:1px solid #a83d83;border-left:4px solid var(--o);padding:10px 12px;border-radius:9px;font-size:12px;animation:up .25s both}.toast.e{border-left-color:var(--red)}.toast.ok{border-left-color:var(--green)}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #633052;border-radius:10px;margin-top:12px}.green{color:var(--green)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes shine{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media(max-width:900px){th,td{font-size:10px;padding:7px 3px}.pl .av{width:22px;height:22px}.pl b{font-size:9px}.tag{font-size:7px;padding:1px 4px}}
+@media(max-width:650px){body{font-size:13px}.lay{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:7px;border-right:0;border-bottom:1px solid var(--line)}.nav{text-align:center;margin:0;padding:8px 2px;font-size:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}.um span{max-width:75px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.main{padding:12px 8px 20px}.panel{padding:8px 5px}.tw{overflow:visible}table{table-layout:fixed;width:100%}th,td{font-size:8px;padding:6px 1px;letter-spacing:-.15px}th:nth-child(1),td:nth-child(1){width:5%}th:nth-child(2),td:nth-child(2){width:19%}th:nth-child(3),td:nth-child(3){width:15%}th:nth-child(n+4),td:nth-child(n+4){width:7.625%}.pl{gap:3px}.pl .av{width:18px;height:18px}.pl b{font-size:8px;line-height:1.15}.tag{font-size:6px;padding:1px 3px;margin:0}.pos{font-size:9px}.heading{font-size:19px}}
+@media(max-width:380px){th,td{font-size:7px;padding:5px 0}.pl .av{width:15px;height:15px}.pl b{font-size:7px}.tag{font-size:5px}.nav{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<section id="auth" class="wrap"><div class="box"><div class="logo">NEO MAP</div><p class="sub">NEON ESPORTS · RANKING & PERFORMANCE</p>
+<section id="auth" class="wrap"><div class="box"><div class="logo">MAP NEO</div><p class="sub">ESTATÍSTICAS · MAPA ABERTO</p>
 <div id="setup" class="err hidden">Configure o firebaseConfig no final do arquivo.</div>
 <div id="lf"><h2>Entrar</h2><div class="field"><label>Usuário</label><input id="lu" autocomplete="username"></div><div class="field"><label>Senha</label><input id="lp" type="password" autocomplete="current-password"></div><button class="btn full" id="lb" type="button" onclick="login()">FAZER LOGIN</button><div id="le" class="err"></div><p class="sw">Não tem conta? <span class="link" onclick="sw(1)">Criar conta</span></p></div>
 <div id="rf" class="hidden"><h2>Criar conta</h2><div class="field"><label>Usuário (3-18: letras, números, _)</label><input id="ru" autocomplete="username"></div><div class="field"><label>Senha</label><input id="rp" type="password" autocomplete="new-password"></div><div class="field"><label>Confirmar senha</label><input id="rc" type="password" autocomplete="new-password"></div><button class="btn full" id="rb" type="button" onclick="register()">CRIAR CONTA</button><div id="re" class="err"></div><p class="sw">Já tem conta? <span class="link" onclick="sw(0)">Fazer login</span></p></div></div></section>
-<section id="app" class="hidden"><header class="top"><div class="brand">NEO MAP</div><div class="um"><img id="mav" class="av" alt=""><span id="mnm"></span><button class="btn s" style="padding:7px 10px" onclick="logout()">SAIR</button></div></header>
+<section id="app" class="hidden"><header class="top"><div class="brand">MAP NEO</div><div class="um"><img id="mav" class="av" alt=""><span id="mnm"></span><button class="btn s" style="padding:7px 10px" onclick="logout()">SAIR</button></div></header>
 <div class="lay"><aside class="side"><button class="nav" data-p="ranking" onclick="go('ranking')">♛ RANKING</button><button class="nav" data-p="desempenho" onclick="go('desempenho')">▲ DESEMPENHO</button><button class="nav" data-p="config" onclick="go('config')">⚙ CONFIG</button></aside>
-<main class="main"><section id="p-ranking"><div class="eyebrow">NEO MAP · CLASSIFICAÇÃO DO TIME</div><h1 class="heading">RANKING</h1><div id="team"></div><div class="panel"><div class="tw"><table><thead><tr><th>#</th><th>JOGADOR</th><th>FUNÇÃO</th><th>PART.</th><th>BOOYAH</th><th>KILLS</th><th>K/P</th><th>ASSIST.</th><th>DANO</th><th>OVR</th></tr></thead><tbody id="rows"></tbody></table></div></div><p class="muted" style="margin-top:10px">Toque em um jogador para ver o card dele.</p></section>
+<main class="main"><section id="p-ranking"><div class="eyebrow">CLASSIFICAÇÃO DO TIME</div><h1 class="heading">RANKING</h1><div id="team"></div><div class="panel"><div class="tw"><table><thead><tr><th>#</th><th>JOGADOR</th><th>FUNÇÃO</th><th>PART.</th><th>BOOYAH</th><th>KILLS</th><th>K/P</th><th>ASSIST.</th><th>DANO</th><th>OVR</th></tr></thead><tbody id="rows"></tbody></table></div></div><p class="muted" style="margin-top:10px">Toque em um jogador para ver o card dele. O ranking se ajusta à largura da tela.</p></section>
 <section id="p-desempenho" class="hidden"><div class="eyebrow">CARD DO JOGADOR</div><h1 class="heading">DESEMPENHO</h1><div id="card"></div></section>
 <section id="p-config" class="hidden"><div class="eyebrow">PERSONALIZAÇÃO</div><h1 class="heading">CONFIG</h1>
 <div class="panel"><div class="ph"><img id="pav" class="bav" alt=""><div><h3 style="margin:0">Sua imagem</h3><label class="up">ALTERAR FOTO<input id="file" type="file" accept="image/*" onchange="pickImg(event)"></label></div></div>
@@ -159,7 +56,16 @@ td,th{border-bottom-color:#2b1b3b}
 <div id="toasts" aria-live="polite"></div>
 <script>
 const ROLES=['SUP','RUSH1','RUSH2','RUSH3','GRAN','CURA','CPT'],$=id=>document.getElementById(id);
+// >>> CONFIG DO DISCORD <<<
+// Cole aqui a URL do seu Worker (ex: https://divisionff-discord.SEUNOME.workers.dev)
+// e o MESMO token que você definiu como secret APP_TOKEN no Worker.
+const DISCORD_WORKER_URL='https://billowing-wood-fa8b.zaquel100nada.workers.dev/';
+const DISCORD_APP_TOKEN='DIVISION_ADMIN_2026_X9';
+// Canais disponíveis no painel de admin. O "id" tem que ser a mesma chave
+// usada no secret DISCORD_WEBHOOKS do Worker (veja o worker.js).
+const DISCORD_CHANNELS=[{id:'ranking',label:'#ranking'},{id:'geral',label:'#geral'}];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mdesc=s=>String(s??'').replace(/([\\`*_~|>])/g,'\\$1');
 let me=null,players=[],isAdmin=false,pending='',roles=[],viewId=null,busy=false,page='ranking';
 const num=v=>Number(v)||0,fmt=n=>num(n).toLocaleString('pt-BR');
 function safeImg(s){s=String(s||'');return /^(data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+|https:\/\/[^\s"'<>`\\]+)$/.test(s)?s:''}
@@ -230,10 +136,27 @@ function compress(file){return new Promise((ok,no)=>{const r=new FileReader();r.
 async function saveProfile(){const dn=$('dn').value.trim();if(!dn)return toast('Digite um nome.','e');
  await wrap('sp',async()=>{const up={display_name:dn,bio:$('bio').value.trim()};if(pending)up.avatar=pending;
   try{await fb.saveProfile(me.id,up);Object.assign(me,up);pending='';toast('Perfil salvo!','ok');loadAll()}catch(e){console.error(e);toast('Não foi possível salvar.','e')}})}
+function dcPrefs(){try{return JSON.parse(localStorage.getItem('dc_prefs')||'{}')}catch{return{}}}
+function dcSavePrefs(){try{localStorage.setItem('dc_prefs',JSON.stringify({channel:$('adc')?.value,auto:!!$('adn')?.checked}))}catch{}}
+async function notifyDiscord(channelId){
+ if(!DISCORD_WORKER_URL||DISCORD_WORKER_URL.includes('SEU-WORKER'))return toast('Configure a URL do Worker do Discord no código (DISCORD_WORKER_URL).','e');
+ const top=players.slice(0,15);
+ const linhas=top.map((p,i)=>`\`#${String(i+1).padStart(2,'0')}\` **${mdesc(p.display_name||p.username)}** — OVR ${p.ovr} · ${fmt(p.s.kills)} kills · ${fmt(p.s.booyahs)} booyah · ${fmt(p.s.matches)} part.`).join('\n')||'Nenhum jogador ainda.';
+ const embed={title:'🏆 RANKING ATUALIZADO — MAP NEO',description:linhas,color:0xff69c9,timestamp:new Date().toISOString(),footer:{text:`${players.length} jogador(es) no time`}};
+ await wrap('adsend',async()=>{try{
+  const r=await fetch(DISCORD_WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':DISCORD_APP_TOKEN},body:JSON.stringify({channel:channelId,embed})});
+  if(!r.ok)throw new Error('http '+r.status);
+  toast('Ranking enviado para o Discord!','ok');
+ }catch(e){console.error(e);toast('Não foi possível enviar para o Discord. Confira a URL/token do Worker.','e')}})}
 function renderAdmin(){
  if(!isAdmin){$('adm').innerHTML=`<p class="muted">Digite o código para liberar o modo admin.</p><div class="g2"><div class="field"><input id="code" type="password" placeholder="Código admin" autocomplete="off" onkeydown="if(event.key==='Enter')claim()"></div><div class="field"><button class="btn full" id="cb" onclick="claim()">ENTRAR NO MODO ADMIN</button></div></div>`;return}
  $('adm').innerHTML=`<p class="muted">Os valores digitados são <b>somados</b> às estatísticas atuais do jogador.</p><div class="field"><label>Jogador</label><select id="ap" onchange="admInfo()">${players.map(p=>`<option value="${esc(p.id)}">${esc(p.display_name||p.username)} (@${esc(p.username)})</option>`).join('')}</select></div><div id="ai" class="muted"></div>
- <div class="cards">${[['am','PARTIDAS'],['ab','BOOYAHS'],['ak','KILLS'],['aa','ASSIST.'],['ad','DANO']].map(([i,l])=>`<div class="field"><label>${l}</label><input id="${i}" type="number" min="0" step="1" value="0"></div>`).join('')}</div><button class="btn" id="asv" onclick="adminSave()">SOMAR E SALVAR</button>`;admInfo()}
+ <div class="cards">${[['am','PARTIDAS'],['ab','BOOYAHS'],['ak','KILLS'],['aa','ASSIST.'],['ad','DANO']].map(([i,l])=>`<div class="field"><label>${l}</label><input id="${i}" type="number" min="0" step="1" value="0"></div>`).join('')}</div><button class="btn" id="asv" onclick="adminSave()">SOMAR E SALVAR</button>
+ <div class="panel" style="margin-top:14px"><div class="eyebrow">DISCORD</div><h3 style="margin:4px 0 10px">Notificar ranking</h3><p class="muted">Envia a lista do ranking para o canal do Discord escolhido. Todo mundo com acesso ao canal vê a mensagem.</p>
+ <div class="g2"><div class="field"><label>Canal</label><select id="adc" onchange="dcSavePrefs()">${DISCORD_CHANNELS.map(c=>`<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</select></div>
+ <div class="field" style="display:flex;align-items:flex-end;padding-bottom:11px"><label style="display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:#d8c8ae;cursor:pointer"><input id="adn" type="checkbox" style="width:auto" onchange="dcSavePrefs()">Notificar sempre que eu salvar estatísticas</label></div></div>
+ <button class="btn s full" id="adsend" onclick="notifyDiscord($('adc').value)">ENVIAR RANKING AGORA</button></div>`;admInfo();
+ const dp=dcPrefs();if($('adc')&&dp.channel)$('adc').value=dp.channel;if($('adn'))$('adn').checked=dp.auto===undefined?true:!!dp.auto}
 function admInfo(){const p=players.find(x=>x.id===$('ap')?.value);if(p&&$('ai'))$('ai').textContent=`Atual: ${p.s.matches} partidas · ${p.s.booyahs} booyah · ${p.s.kills} kills · ${p.s.assists} assist. · ${fmt(p.s.damage)} dano`}
 async function claim(){const c=$('code').value;if(!c)return;await wrap('cb',async()=>{let ok;try{ok=await fb.claimAdmin(me.id,c)}catch(e){console.error(e);return toast('Não foi possível verificar o código.','e')}if(!ok)return toast('Código incorreto.','e');isAdmin=true;toast('Modo admin liberado!','ok');renderAdmin()})}
 async function adminSave(){const v=['am','ab','ak','aa','ad'].map(i=>$(i).value.trim());
@@ -241,7 +164,7 @@ async function adminSave(){const v=['am','ab','ak','aa','ad'].map(i=>$(i).value.
  const[m,b,k,a,d]=v.map(Number),p=players.find(x=>x.id===$('ap').value);if(!p)return;
  if(p.s.booyahs+b>p.s.matches+m)return toast('Booyahs não podem ser maiores que as partidas.','e');
  if(![m,b,k,a,d].some(x=>x>0))return toast('Informe pelo menos um valor.','e');
- await wrap('asv',async()=>{try{await fb.addStats(p.id,{matches:m,booyahs:b,kills:k,assists:a,damage:d})}catch(e){console.error(e);return toast('Não foi possível salvar (confira se você é admin).','e')}toast('Estatísticas somadas!','ok');await loadAll()})}
+ await wrap('asv',async()=>{try{await fb.addStats(p.id,{matches:m,booyahs:b,kills:k,assists:a,damage:d})}catch(e){console.error(e);return toast('Não foi possível salvar (confira se você é admin).','e')}toast('Estatísticas somadas!','ok');await loadAll();if($('adn')?.checked)notifyDiscord($('adc').value)})}
 [['lu',login],['lp',login],['ru',register],['rp',register],['rc',register]].forEach(([i,f])=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')f()}));
 setTimeout(()=>{if(!window.fb){$('setup').classList.remove('hidden');$('setup').textContent=window.fbConfigured===false?'Configure o firebaseConfig no final do arquivo.':'Não foi possível carregar o Firebase. Verifique sua conexão.'}},2500);
 </script>
@@ -286,3 +209,4 @@ window.fb={
 onAuthStateChanged(auth,u=>{if(creating)return;window.onAuth(u?{id:u.uid}:null)});
 }
 </script></body></html>
+tml>
